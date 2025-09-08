@@ -1,13 +1,11 @@
 import pandas as pd
 from sentence_transformers import SentenceTransformer, util
 
-# commits_csv = "diffanalysis.csv"
-commits_csv = "diff1.csv"
-df = pd.read_csv(commits_csv)
+df = pd.read_csv("diff1.csv")
 model = SentenceTransformer("microsoft/codebert-base")
 
-# Function to compute cosine similarity
-def compute_similarity(text1, text2):
+#cosine similarity
+def compute(text1, text2):
     if pd.isna(text1) or pd.isna(text2) or not text1.strip() or not text2.strip():
         return 0.0
     embeddings = model.encode([text1, text2], convert_to_tensor=True)
@@ -16,16 +14,14 @@ def compute_similarity(text1, text2):
 
 print("Columns available:", df.columns.tolist())
 
-
 # RQ1: Developer message similarity
-df["sim_dev"] = df.apply(lambda row: compute_similarity(row["Diff"], row["Message"]), axis=1)
+df["sim_dev"] = df.apply(lambda row: compute(row["Diff"], row["Message"]), axis=1)
 
 # RQ2: LLM inference similarity
-df["sim_llm"] = df.apply(lambda row: compute_similarity(row["Diff"], row["LLM Inference (fix type)"]), axis=1)
+df["sim_llm"] = df.apply(lambda row: compute(row["Diff"], row["LLM Inference (fix type)"]), axis=1)
 
 # RQ3: Rectifier similarity
-df["sim_rect"] = df.apply(lambda row: compute_similarity(row["Diff"], row["Rectified Message"]), axis=1)
-
+df["sim_rect"] = df.apply(lambda row: compute(row["Diff"], row["Rectified Message"]), axis=1)
 
 thresh = {
     "sim_dev": 0.9,   
