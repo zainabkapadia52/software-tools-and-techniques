@@ -1,0 +1,14 @@
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/bin/Debug/net9.0/Inheritance_final
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/bin/Debug/net9.0/Inheritance_final.deps.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/bin/Debug/net9.0/Inheritance_final.runtimeconfig.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/bin/Debug/net9.0/Inheritance_final.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/bin/Debug/net9.0/Inheritance_final.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.GeneratedMSBuildEditorConfig.editorconfig
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.AssemblyInfoInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.AssemblyInfo.cs
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.csproj.CoreCompileInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/refint/Inheritance_final.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/Inheritance_final.genruntimeconfig.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance_final/obj/Debug/net9.0/ref/Inheritance_final.dll
