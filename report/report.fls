@@ -1,8 +1,8 @@
-PWD /Users/tejasmacipad/Desktop/Third_year/STT/Lab10/report
+PWD /Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Lab9_10_23110335_373/report
 INPUT /usr/local/texlive/2024/texmf.cnf
 INPUT /usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/tejasmacipad/Desktop/Third_year/STT/Lab10/report/report.tex
+INPUT /Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Lab9_10_23110335_373/report/report.tex
 OUTPUT report.log
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/base/report.cls
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/base/report.cls
