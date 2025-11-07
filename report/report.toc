@@ -1,4 +1,4 @@
-\contentsline {chapter}{\numberline {1}Lab 9, Development of C\# Console Applications}{3}{chapter.1}%
+\contentsline {chapter}{\numberline {1}Lab 9 - Development of C\# Console Applications}{3}{chapter.1}%
 \contentsline {chapter}{\numberline {2}Lab 10 - Object Lifestyle, Inheritance and Event-Driven Programming in C\#}{21}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Introduction}{21}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Tools}{21}{section.2.2}%
