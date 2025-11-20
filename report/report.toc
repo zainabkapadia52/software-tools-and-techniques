@@ -1,0 +1,20 @@
+\contentsline {chapter}{\numberline {1}Lab 11 - Events-and-delegations-in-C-sharp}{2}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Lab 12 - Advanced Event Handling and Custom EventArgs in C\# Windows Forms Applications}{29}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{29}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Tools}{29}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Windows Forms Application - Multi-stage event chaining with custom EventArgs}{30}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Setup}{30}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Task1 Output}{41}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}ShipEventArgs}{44}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Main code - Form1.cs for Task 2}{45}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Output for Task2}{49}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Discussion and Results}{53}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Output Reasoning (Level 0)}{54}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Code 1}{54}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Code 2}{55}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Output Reasoning (Level 1)}{56}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Code 1}{56}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Code 2}{58}{subsection.2.6.2}%
+\contentsline {section}{\numberline {2.7}Output Reasoning (Level 2)}{60}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Code 1}{60}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Code 1}{62}{subsection.2.7.2}%

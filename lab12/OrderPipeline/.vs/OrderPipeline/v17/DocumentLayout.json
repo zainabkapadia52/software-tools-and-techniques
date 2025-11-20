@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|c:\\users\\student\\desktop\\lab11 stt\\orderpipeline\\orderpipeline\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|solutionrelative:orderpipeline\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|c:\\users\\student\\desktop\\lab11 stt\\orderpipeline\\orderpipeline\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|solutionrelative:orderpipeline\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|c:\\users\\student\\desktop\\lab11 stt\\orderpipeline\\orderpipeline\\ordereventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|solutionrelative:orderpipeline\\ordereventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|c:\\users\\student\\desktop\\lab11 stt\\orderpipeline\\orderpipeline\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|solutionrelative:orderpipeline\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|c:\\users\\student\\desktop\\lab11 stt\\orderpipeline\\orderpipeline\\shipeventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25D51CEE-BE45-41A0-A22E-21E55C5C8E1D}|OrderPipeline\\OrderPipeline.csproj|solutionrelative:orderpipeline\\shipeventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\Form1.cs",
+              "RelativeDocumentMoniker": "OrderPipeline\\Form1.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\Form1.cs",
+              "RelativeToolTip": "OrderPipeline\\Form1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:28:25.31Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ShipEventArgs.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\ShipEventArgs.cs",
+              "RelativeDocumentMoniker": "OrderPipeline\\ShipEventArgs.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\ShipEventArgs.cs",
+              "RelativeToolTip": "OrderPipeline\\ShipEventArgs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T15:15:29.629Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OrderEventArgs.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\OrderEventArgs.cs",
+              "RelativeDocumentMoniker": "OrderPipeline\\OrderEventArgs.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\OrderEventArgs.cs",
+              "RelativeToolTip": "OrderPipeline\\OrderEventArgs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:50:57.035Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "OrderPipeline\\Form1.Designer.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\Form1.Designer.cs",
+              "RelativeToolTip": "OrderPipeline\\Form1.Designer.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAADwv4UAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:35:00.861Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\Form1.cs",
+              "RelativeDocumentMoniker": "OrderPipeline\\Form1.cs",
+              "ToolTip": "C:\\Users\\Student\\Desktop\\lab11 STT\\OrderPipeline\\OrderPipeline\\Form1.cs [Design]",
+              "RelativeToolTip": "OrderPipeline\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:26:38.45Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

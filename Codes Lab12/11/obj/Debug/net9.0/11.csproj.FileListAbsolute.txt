@@ -1,0 +1,14 @@
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/bin/Debug/net9.0/11
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/bin/Debug/net9.0/11.deps.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/bin/Debug/net9.0/11.runtimeconfig.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/bin/Debug/net9.0/11.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/bin/Debug/net9.0/11.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.GeneratedMSBuildEditorConfig.editorconfig
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.AssemblyInfoInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.AssemblyInfo.cs
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.csproj.CoreCompileInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/refint/11.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/11.genruntimeconfig.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab12/Codes/11/obj/Debug/net9.0/ref/11.dll
