@@ -1,0 +1,1130 @@
+\documentclass[12pt, a4paper]{report}
+
+%==============================================================================
+% PACKAGES
+%==============================================================================
+\usepackage[utf8]{inputenc} % For text encoding
+\usepackage{xcolor}         % For defining custom colors
+\usepackage{tocloft} 
+\usepackage{amsmath}        % For math equations
+\usepackage{hyperref}       % For clickable links in the PDF
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[protrusion=true,expansion=true]{microtype} % load after lmodern
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{parskip} % no paragraph indent, adds space
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{amssymb} % For \checkmark symbol
+\usepackage{float}  % add this to the preamble
+\usepackage{pdfpages}
+
+%==============================================================================
+% DOCUMENT SETUP
+%==============================================================================
+
+% Set page margins
+\geometry{a4paper, margin=1in}
+
+% Define the custom orange color from your title page image
+\definecolor{customOrange}{HTML}{D28A32}
+\definecolor{sectionbar}{HTML}{E9A640} % orange bar color similar to the image
+\definecolor{sectiontext}{HTML}{2B2B2B}
+
+% Setup for hyperref (makes ToC and references clickable)
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% Wide, colored bar style for "section-like" headers
+\newcommand{\sectionbar}[1]{%
+  \vspace{0.6\baselineskip}%
+  \noindent
+  \colorbox{sectionbar}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \textbf{\Large\textsf{#1}}%
+    }%
+  }%
+  \vspace{0.6\baselineskip}
+}
+
+% Body text tweaks
+\setstretch{1.2}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[enumerate]{leftmargin=1.2em}
+
+% Section title spacing (not used directly since we use custom bars)
+\titlespacing*{\section}{0pt}{1ex}{0.6ex}
+
+% Figure captions smaller and tight
+\captionsetup{font=small,labelfont=bf}
+
+% Footer with page number
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\thepage}
+
+%==============================================================================
+% BEGIN DOCUMENT
+%==============================================================================
+\begin{document}
+
+%==============================================================================
+% TITLE PAGE
+% This is a custom title page environment to replicate your image.
+%==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{\fill} % Pushes content down vertically
+    
+    % --- Main Title ---
+    {\color{customOrange}\Huge\bfseries ASSIGNMENT 4: LAB 11 \& 12}
+    
+    \vspace{0.75cm} % Space between title and subtitle
+    
+    % --- Subtitle ---
+    {\Large\bfseries Software Tools and Techniques for CSE}
+    
+    \vfill % Flexible vertical space
+    
+    % --- Author Info Box ---
+    % \colorbox creates the colored background
+    % \parbox creates a container for the text inside
+    \colorbox{customOrange}{%
+        \parbox{1.0\textwidth}{%
+            \centering
+            \vspace{1em} % Padding top
+            {\Large\color{white} Tejas Lohia and Zainab Kapadia} \\[0.5em] % Your name
+            {\large\color{white} 23110335 and 23110373} % Your ID
+            {\large\color{white} \mbox{\url{https://github.com/TejasLohia21/STT-Lab11_12-23110335_373}}} % GitHub repo link
+            \vspace{1em} % Padding bottom
+        }
+    }
+    
+    \vspace*{\fill} % Pushes the author box up from the bottom
+\end{titlepage}
+
+
+%==============================================================================
+% FRONT MATTER (Table of Contents, etc.)
+%==============================================================================
+% \pagenumbering{arabic}
+
+
+\renewcommand{\cfttoctitlefont}{\hfill} 
+\renewcommand{\cftaftertoctitle}{\hfill}
+{\noindent\colorbox{customOrange}{\parbox{\textwidth}{\vspace{0.4em}\Large\bfseries\color{white}\hspace{1em}TABLE OF CONTENTS\vspace{0.4em}}}}
+
+% --- Generate the list of contents ---
+\tableofcontents 
+
+% % ===== insert immediately after \begin{document} =====
+\chapter{Lab 11 - Events-and-delegations-in-C-sharp}
+\includepdf[pages=-,pagecommand={},fitpaper=true]{/Users/tejasmacipad/Downloads/23110373_A4.pdf}
+% % ===== Lab 7 content starts below this line =====
+
+
+%=================================
+%       LABORATORY SESSION 1
+%=================================
+\chapter{Lab 12 - Advanced Event Handling and Custom EventArgs in C\# Windows Forms Applications}
+% \section{Reaching Definitions Analyzer for C Programs}
+\section{Introduction}
+
+The aim of this laboratory was to deepen our understanding of advanced event-driven programming in C\# by implementing Windows Forms Applications that use custom event mechanisms. The focus of this lab was to design modular graphical interfaces that demonstrate event chaining, conditional event invocation, and contextual data sharing using custom \texttt{EventArgs} classes.
+
+\section{Tools}
+
+\begin{itemize}
+    \item \textbf{Programming Language:} C\# (C Sharp) --- Used for writing and executing object-oriented programs.
+    \item \textbf{Editor/IDE:} Visual Studio community --- Full fledged development environment used for coding, debugging, and execution with the C\# extension.
+    \item \textbf{Runtime and SDK:} .NET SDK 9.0 --- Provides compiler, runtime, and libraries to build and run C\# applications.
+    \item \textbf{Version Control:} Git and GitHub --- Used to track changes in the code and collaborate efficiently.
+    \item \textbf{Operating System:} macOS --- Environment used for development and running .NET commands.
+\end{itemize}
+
+\section{Windows Forms Application - Multi-stage event chaining with custom EventArgs}
+
+\
+\subsection{Setup}
+
+\begin{enumerate}
+    \item Launched the VS and created a new project.
+    \item Choose the Windows Forms App (\.NET)
+    \item Named the project as OrderPipeline and chose the desired location in the PC.
+    \item Upon loading the project, configured the framework as \.NET (8\.0) (Long term support) and created the project.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 14.31.18.jpeg}
+        \caption{Setting up the Windows Forms controls in Visual Studio.}
+        \label{fig:setting up}
+    \end{figure}
+    \item The screen is loaded with multiple areas with \textbf{Solution Explorer} on the right side of the screen.
+    \item This defines the tree like stucture of the project with files and dependencies.
+    \item Form1\.cs is the GUI, which is the actual form to be designed.
+    \item The centre area of the screen loads the default empty form named \texttt{Form1}, which represents the application window that the user interacts with.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 14.33.05.jpeg}
+        \caption{Initiated Form1 in the Visual Studio.}
+        \label{fig:setting up form}
+    \end{figure}
+    \item To design the form, the \textbf{Toolbox} must be opened. It is usually available on the left side of the screen. It can be enabled by navigating to the top menu and selecting \texttt{View > Toolbox}.
+    \item The Toolbox contains commonly used controls such as \texttt{TextBox}, \texttt{Label}, \texttt{ComboBox}, \texttt{NumericUpDown}, and \texttt{Button}, which are required for this assignment.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 14.50.59.jpeg}
+        \caption{Toolbox.}
+        \label{fig:setting form}
+    \end{figure}
+    \item From the Toolbox, the first control added to the form is the \texttt{TextBox}. This is done by dragging the \texttt{TextBox} control from the Toolbox onto the empty form area. This \texttt{TextBox} will be used for entering the Customer Name.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 14.52.03.jpeg}
+        \caption{Dragdrop of the tools from Toolbox.}
+        \label{fig:Dragdrop}
+    \end{figure}
+    \item Once a control such as a \texttt{TextBox} is dragged onto the form, it must be configured using the \textbf{Properties Window}. This window usually appears at the bottom-right of Visual Studio. It can be enabled through \texttt{View > Properties Window}. The Properties Window allows modifying attributes such as the control's name, text, size, and layout.
+    \item Every control that is added to the form is also reflected in the \textbf{Solution Explorer} under \texttt{Form1.cs}. The Solution Explorer does not show individual controls directly, but it holds the form's designer file, \texttt{Form1.Designer.cs}, which automatically stores the generated code for each added control. This file is handled by Visual Studio and should not be edited manually.
+    \item For the \texttt{TextBox} added earlier, its purpose is to accept the Customer Name. Therefore, in the Properties Window, the \texttt{Name} property is updated to \texttt{textCustomerName} to maintain clarity. Other visual properties such as width and position can be adjusted by clicking and dragging the control on the form or by entering exact values in the Properties Window.
+    \item The next control added is the \texttt{ComboBox}. Similar to the TextBox, it is dragged from the Toolbox onto the form. After placing it, the \texttt{Name} property is set to \texttt{comboProduct}. To add product options, the \texttt{Items} property is modified by selecting \texttt{Items > Edit Items} and entering the required options: \texttt{"Laptop"}, \texttt{"Mouse"}, and \texttt{"Keyboard"}.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 14.55.56.jpeg}
+        \caption{ComboBox Setup.}
+        \label{fig:ComboBox control}
+    \end{figure}
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.41.55.jpeg}
+        \caption{ComboBox}
+        \label{fig:ComboBox control2}
+    \end{figure}
+    \item After this, a \texttt{NumericUpDown} control is dragged onto the form. This control allows numerical input and will record the Quantity. Its \texttt{Name} property is set to \texttt{numericQuantity}, and the \texttt{Minimum} value is set to 0 to prevent negative quantities.
+    \item A \texttt{Button} is then dragged from the Toolbox and placed below the input fields. This will serve as the trigger for order processing. In the Properties Window, its \texttt{Name} property is set to \texttt{btnProcessOrder}, and its visible \texttt{Text} property is updated to \texttt{"Process Order"}. Double-clicking the button automatically generates a click-event handler method inside \texttt{Form1.cs}.
+    \item Finally, a \texttt{Label} control is added to the form to display dynamic status messages (such as validation results or error messages). Its \texttt{Name} property is set to \texttt{lblStatus}, and its \texttt{Text} property is cleared so that the label initially appears empty.
+    \item For each added component, Visual Studio automatically updates the form’s designer file \texttt{Form1.Designer.cs}. This file stores the control initialization code (such as size, location, and properties). The developer interacts with controls through the Form Designer and the Properties Window, while Visual Studio manages the underlying GUI code generation.
+    \item New class was added
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.43.24.jpeg}
+        \caption{Class addition.}
+        \label{fig:Class addiiton}
+    \end{figure}
+    
+    
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.44.34.jpeg}
+    \caption{Designed Form.}
+    \label{fig:Template}
+\end{figure}
+
+\newpage
+
+\subsection*{Functionality Description}
+
+The next step of the application involves defining the functional behaviour of the order–processing workflow. 
+
+This Windows Forms application implements an event--driven sequence using custom events and custom \texttt{EventArgs} to simulate a multi--stage order pipeline.
+
+When the user clicks the \texttt{Process Order} button, the application raises a custom event named \texttt{OrderCreated}. 
+
+This event is associated with a custom \texttt{ShipEventArgs} class that encapsulates contextual information such as the selected product and the delivery mode. The event serves as the entry point into the order--processing chain.
+
+The \texttt{OrderCreated} event has two subscribers. The first subscriber, \texttt{ValidateOrder()}, is responsible for checking whether the entered quantity is greater than zero. 
+
+If the quantity is valid, this method updates the status label with the message ``Validated'' and then triggers the next event in the chain, \texttt{OrderConfirmed}. If the quantity is invalid, the method instead raises the \texttt{OrderRejected} event to indicate an error in the order input.
+
+The second subscriber of \texttt{OrderCreated}, named \texttt{DisplayOrderInfo()}, displays a summary of the order through a message box. This provides the user with an immediate confirmation of the selected product and other relevant details.
+
+When the \texttt{OrderRejected} event is raised, its subscriber, \texttt{ShowRejection()}, updates the status label with the message ``Order Invalid -- Please retry'', thereby informing the user to correct the input.
+
+In the case of a valid order, the \texttt{ValidateOrder()} method triggers the \texttt{OrderConfirmed} event. The subscriber of this event, \texttt{ShowConfirmation()}, updates the label with the message ``Order Processed Successfully for <Customer>'', completing the workflow. 
+
+This event chaining mechanism demonstrates modular event handling and clear separation between validation, display, and confirmation logic.
+
+Through this multi-stage workflow, the application showcases advanced event handling in C\#, including the use of custom event arguments, conditional event invocation, and clear communication of application state through UI elements.
+
+
+
+
+% \begin{itemize}
+%     \item A private integer field data.
+%     \item A constructor that initializes data and prints the message "Constructor called".
+%     \item A destructor that prints the message "Object Destroyed" when the object is cleaned up.
+%     \item A method set\_data(int x) to assign a value to data. A method show\_data to display the value of data.
+% \end{itemize}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 10.22.05.jpeg}
+%     \caption{Defining keywords for leader identification}
+%     \label{fig:diff-example1}
+% \end{figure}
+
+
+% \subsection{Compilation and Execution}
+
+% To compile and run the C\# program, the following commands were used in the terminal:
+
+\newpage
+\subsection*{OrderEventArgs Class}
+
+To support the transfer of contextual information when the \texttt{OrderCreated} event is raised, a custom \texttt{OrderEventArgs} class is implemented. This class inherits from the built--in \texttt{EventArgs} type and encapsulates the customer name, selected product, and quantity entered by the user. The use of a custom \texttt{EventArgs} object allows the event publisher to pass structured data to all event subscribers.
+
+\begin{verbatim}
+using System;
+
+public class OrderEventArgs : EventArgs
+{
+    public string Customer { get; }
+    public string Product { get; }
+    public int Quantity { get; }
+
+    public OrderEventArgs(string customer, string product, int quantity)
+    {
+        Customer = customer;
+        Product = product;
+        Quantity = quantity;
+    }
+}
+\end{verbatim}
+
+This class enables the \texttt{OrderCreated} event to carry essential order details to its subscribers, ensuring that the validation and display mechanisms receive the exact information required for processing.
+
+\subsubsection*{Code Explanation}
+
+\begin{itemize}
+    \item The class \texttt{OrderEventArgs} inherits from \texttt{EventArgs}, which allows it to be used as the data container passed whenever the \texttt{OrderCreated} event is triggered.
+    
+    \item The three properties \texttt{Customer}, \texttt{Product}, and \texttt{Quantity} are declared with \texttt{get;} accessors, meaning they are read-only after the object is created. These properties hold the customer name, selected product, and quantity entered in the form.
+    
+    \item The constructor receives the three input values (\texttt{customer}, \texttt{product}, \texttt{quantity}) and assigns them to the corresponding properties. This ensures that all the relevant order information becomes part of a single event argument object.
+    
+    \item When the \texttt{OrderCreated} event is raised, an instance of this class is created and passed to all subscribers, allowing the validation and display methods to access the exact details of the order without needing to query the UI controls again.
+\end{itemize}
+
+
+\newpage
+
+\subsection*{Main code - Form1.cs}
+
+\begin{verbatim}
+using System;
+using System.Windows.Forms;
+
+namespace OrderPipeline
+{
+    public partial class Form1 : Form
+    {
+        // ------------------ EVENTS (PART 1) ------------------
+        public event EventHandler<OrderEventArgs> OrderCreated;
+        public event EventHandler OrderRejected;
+        public event EventHandler<OrderEventArgs> OrderConfirmed;
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            // ------------------ SUBSCRIBERS (PART 1) ------------------
+            OrderCreated += ValidateOrder;
+            OrderCreated += DisplayOrderInfo;
+
+            OrderRejected += ShowRejection;
+            OrderConfirmed += ShowConfirmation;
+
+            // Connect button click
+            btnProcessOrder.Click += btnProcessOrder_Click;
+        }
+
+        // ------------------ BUTTON CLICK (PART 1) ------------------
+        private void btnProcessOrder_Click(object sender, EventArgs e)
+        {
+            string customer = txtCustomer.Text;
+            string product = comboProduct.Text;
+            int qty = (int)numQty.Value;
+
+            var args = new OrderEventArgs(customer, product, qty);
+
+            // Raise first event
+            OrderCreated?.Invoke(this, args);
+        }
+
+        // ------------------ EVENT HANDLERS (PART 1) ------------------
+
+        // 1. VALIDATE ORDER
+        private void ValidateOrder(object sender, OrderEventArgs e)
+        {
+            if (e.Quantity <= 0)
+            {
+                lblStatus.Text = "Validated: FAILED";
+                OrderRejected?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            lblStatus.Text = "Validated";
+            OrderConfirmed?.Invoke(this, e);  // Chain next event
+        }
+
+        // 2. SHOW ORDER SUMMARY
+        private void DisplayOrderInfo(object sender, OrderEventArgs e)
+        {
+            MessageBox.Show(
+                $"Customer: {e.Customer}\nProduct: {e.Product}\nQuantity: {e.Quantity}",
+                "Order Created");
+        }
+
+        // 3. REJECTION HANDLER
+        private void ShowRejection(object sender, EventArgs e)
+        {
+            lblStatus.Text = "Order Invalid – Please retry";
+        }
+
+        // 4. CONFIRMATION HANDLER
+        private void ShowConfirmation(object sender, OrderEventArgs e)
+        {
+            lblStatus.Text = $"Order Processed Successfully for {e.Customer}";
+        }
+    }
+}
+\end{verbatim}
+
+
+\subsubsection*{Code Explanation}
+
+\begin{itemize}
+
+    \item The three events \texttt{OrderCreated}, \texttt{OrderRejected}, and \texttt{OrderConfirmed} are declared at the top of the form. These represent the different stages of the order-processing workflow. Each event uses either a standard \texttt{EventHandler} or a generic \texttt{EventHandler<OrderEventArgs>} depending on whether it needs to receive order data.
+
+    \item Inside the constructor of \texttt{Form1}, the subscribers for each event are registered. The \texttt{OrderCreated} event is connected to both \texttt{ValidateOrder} and \texttt{DisplayOrderInfo}, that is both of these methods will run whenever the event is raised. Similarly, \texttt{OrderRejected} is linked to \texttt{ShowRejection}, and \texttt{OrderConfirmed} is linked to \texttt{ShowConfirmation}. The \texttt{btnProcessOrder} button is also connecged to its click handler.
+
+    \item In the method \texttt{btnProcessOrder\_Click}, the customer name, selected product, and quantity are captured from the UI. These values are packaged into an \texttt{OrderEventArgs} object, which is then passed to the \texttt{OrderCreated} event. This begins the event chain.
+
+    \item The \texttt{ValidateOrder} method checks whether the quantity is valid. If the quantity is less than or equal to zero, the status label displays a failure message and the \texttt{OrderRejected} event is raised. If the quantity is valid, the label shows ``Validated'' and the next event in the chain, \texttt{OrderConfirmed}, is triggered.
+
+    \item The \texttt{DisplayOrderInfo} handler displays a message box summarizing the order details. This provides immediate feedback to the user whenever an order is created.
+
+    \item The \texttt{ShowRejection} handler simply updates the status label with the message ``Order Invalid -- Please retry'' to inform the user that the input was not acceptable.
+
+    \item Finally, the \texttt{ShowConfirmation} method updates the label to indicate that the order has been successfully processed. It displays the confirmation along with the customer name, completing the event-driven workflow for Part 1.
+    
+\end{itemize}
+
+\newpage
+
+\section{Task1 Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.46.19.jpeg}
+    \caption{Code and Events.}
+    \label{fig:Events}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.47.31.jpeg}
+    \caption{Dropdown Box.}
+    \label{fig:dropdown box}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.48.16.jpeg}
+    \caption{Number of objects to be ordered.}
+    \label{fig:number of objects}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.48.53.jpeg}
+    \caption{Setting up other entities.}
+    \label{fig:other entities}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.49.52.jpeg}
+    \caption{Invalid Error.}
+    \label{fig:invalid error}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.51.47.jpeg}
+    \caption{placing order.}
+    \label{fig:placing order}
+\end{figure}
+
+\newpage
+
+\subsection*{Functionality Description for Task 2}
+
+\begin{itemize}
+    \item A new checkbox \texttt{chkExpress} and a button \texttt{btnShipOrder} are added to extend the order workflow.
+    \item A new event \texttt{OrderShipped} is defined along with a custom \texttt{ShipEventArgs} class containing \texttt{Product} and \texttt{Express}.
+    \item The event has two handlers: \texttt{ShowDispatch()} for updating the label and \texttt{NotifyCourier()} for showing an express–delivery message.
+    \item Dynamic subscription is implemented by adding or removing \texttt{NotifyCourier()} depending on whether the Express checkbox is checked.
+    \item The shipping event is triggered only if the previous order was confirmed, enforced using a boolean flag.
+\end{itemize}
+
+\subsection{ShipEventArgs}
+
+\begin{verbatim}
+namespace OrderPipeline
+{
+    public class ShipEventArgs : EventArgs
+    {
+        public string Product { get; }
+        public bool Express { get; }
+
+        public ShipEventArgs(string product, bool express)
+        {
+            Product = product;
+            Express = express;
+        }
+    }
+}
+\end{verbatim}
+
+\subsection*{Code Explanation}
+
+\begin{itemize}
+    \item The class \texttt{ShipEventArgs} inherits from \texttt{EventArgs} and is used to carry data when the \texttt{OrderShipped} event is raised.
+    \item It contains two read-only properties: \texttt{Product}, representing the item being shipped, and \texttt{Express}, indicating whether express delivery was selected by the user.
+    \item The constructor assigns these values so that any event handler in the shipping workflow can easily access the required information.
+\end{itemize}
+
+
+\subsection{Main code - Form1.cs for Task 2}
+
+\begin{verbatim}
+using System;
+using System.Windows.Forms;
+
+namespace OrderPipeline
+{
+    public partial class Form1 : Form
+    {
+        private bool orderConfirmed = false;
+        // ------------------ EVENTS ------------------
+        // ------------------ EVENTS ------------------
+        public event EventHandler<OrderEventArgs> OrderCreated;
+        public event EventHandler OrderRejected;
+        public event EventHandler<OrderEventArgs> OrderConfirmed;
+
+        // Task 2 new event
+        public event EventHandler<ShipEventArgs> OrderShipped;
+
+
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            // SUBSCRIBE TO EVENTS
+            OrderCreated += ValidateOrder;
+            OrderCreated += DisplayOrderInfo;
+
+            OrderRejected += ShowRejection;
+            OrderConfirmed += ShowConfirmation;
+
+            // Connect button click
+            btnProcessOrder.Click += btnProcessOrder_Click;
+        }
+
+        // ------------------ BUTTON CLICK ------------------
+        private void btnProcessOrder_Click(object sender, EventArgs e)
+        {
+            string customer = txtCustomer.Text;
+            string product = comboProduct.Text;
+            int qty = (int)numQty.Value;
+
+            var args = new OrderEventArgs(customer, product, qty);
+
+            // Raise the first event
+            OrderCreated?.Invoke(this, args);
+        }
+
+        // ------------------ EVENT HANDLERS ------------------
+
+        // 1. VALIDATE ORDER
+        private void ValidateOrder(object sender, OrderEventArgs e)
+        {
+            if (e.Quantity <= 0)
+            {
+                lblStatus.Text = "Validated: FAILED";
+                OrderRejected?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
+            lblStatus.Text = "Validated";
+            OrderConfirmed?.Invoke(this, e); // Chain next event
+        }
+
+        // 2. SHOW ORDER SUMMARY
+        private void DisplayOrderInfo(object sender, OrderEventArgs e)
+        {
+            MessageBox.Show(
+                $"Customer: {e.Customer}\nProduct: {e.Product}\nQuantity: {e.Quantity}",
+                "Order Created");
+        }
+
+        // 3. REJECTION HANDLER
+        private void ShowRejection(object sender, EventArgs e)
+        {
+            lblStatus.Text = "Order Invalid - Please retry";
+            orderConfirmed = false;
+        }
+
+        // 4. CONFIRMATION HANDLER
+        private void ShowConfirmation(object sender, OrderEventArgs e)
+        {
+            lblStatus.Text = $"Order Processed for {e.Customer}";
+            orderConfirmed = true;
+        }
+        private void ShowDispatch(object sender, ShipEventArgs e)
+        {
+            lblStatus.Text = $"Product dispatched: {e.Product}";
+        }
+
+        private void NotifyCourier(object sender, ShipEventArgs e)
+        {
+            if (e.Express)
+            {
+                MessageBox.Show("Express delivery initiated!");
+            }
+        }
+
+        private void btnShipOrder_Click(object sender, EventArgs e)
+        {
+            // shipping allowed ONLY if order previously confirmed
+            if (!orderConfirmed)
+            {
+                MessageBox.Show("Cannot ship! No confirmed order found.");
+                return;
+            }
+
+            string product = comboProduct.Text;
+            bool express = CheckBox.Checked;
+
+            var shipArgs = new ShipEventArgs(product, express);
+
+            // ---------- DYNAMIC SUBSCRIBER MANAGEMENT ----------
+            // This must happen BEFORE raising the event
+
+            if (CheckBox.Checked)
+                OrderShipped += NotifyCourier;
+            else
+                OrderShipped -= NotifyCourier;
+
+            // Always subscribe ShowDispatch (static subscriber)
+            OrderShipped += ShowDispatch;
+
+            // ---------- RAISE THE SHIPPING EVENT ----------
+            OrderShipped?.Invoke(this, shipArgs);
+        }
+
+
+
+    }
+}
+\end{verbatim}
+
+\subsection*{Code Explanation for Task 2}
+
+\begin{itemize}
+
+    \item A boolean flag \texttt{orderConfirmed} is used to ensure that the shipping process can only be triggered after an order has been successfully confirmed in Task~1.
+
+    \item A new event \texttt{OrderShipped} is declared using \texttt{EventHandler<ShipEventArgs>}, allowing the shipping workflow to pass both the selected product and the express-delivery preference to its subscribers.
+
+    \item Two new event handlers are added for the shipping process:
+    \begin{itemize}
+        \item \texttt{ShowDispatch()} updates the status label to display which product has been dispatched.
+        \item \texttt{NotifyCourier()} shows a message box only when express delivery is selected.
+    \end{itemize}
+
+    \item In the method \texttt{btnShipOrder\_Click()}, the program first checks the value of \texttt{orderConfirmed}. If the order has not been confirmed, shipping is blocked to prevent invalid workflow execution.
+
+    \item The method reads the selected product and the express option from the UI controls and packages them into a new \texttt{ShipEventArgs} object.
+
+    \item Dynamic subscriber management is implemented by conditionally adding or removing the \texttt{NotifyCourier()} method depending on the state of the express checkbox. This ensures that the courier notification is triggered only when necessary.
+
+    \item The method \texttt{ShowDispatch()} is always subscribed to the \texttt{OrderShipped} event, as dispatching a product is required regardless of the shipping mode.
+
+    \item Finally, the \texttt{OrderShipped} event is raised with the constructed \texttt{ShipEventArgs}, initiating the shipping workflow for the confirmed order.
+
+\end{itemize}
+
+\newpage
+
+\subsection{Output for Task2}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.57.00.jpeg}
+    \caption{Events.}
+    \label{fig:Designed Form events}
+\end{figure}
+
+The first screenshot shows the Visual Studio Community environment with the
+\texttt{Form1.cs} file open. All events for Task 1 and Task 2
+(\texttt{OrderCreated}, \texttt{OrderRejected}, \texttt{OrderConfirmed}, and
+\texttt{OrderShipped}) are declared, and the constructor contains the event
+subscriptions. The UI layout, including the Solution Explorer, diagnostics
+panel, and autos window, confirms successful setup of the Windows Forms
+application for the \texttt{OrderPipeline} project.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.57.26.jpeg}
+    \caption{Designed Form.}
+    \label{fig:Designed Form events2}
+\end{figure}
+
+This screenshot shows the Windows Forms Designer in Visual Studio with the
+\texttt{Form1} interface fully laid out. All required UI components for the
+order-processing workflow are visible, including the \texttt{TextBox} for
+customer name, \texttt{ComboBox} for product selection, \texttt{NumericUpDown}
+for quantity, \texttt{Process} button, status label, \texttt{Express Shipping}
+checkbox, and the \texttt{Ship Order} button. The Solution Explorer panel is
+also open on the right, indicating where new classes such as
+\texttt{OrderEventArgs} and \texttt{ShipEventArgs} were added. This confirms
+that the form layout was set up correctly before implementing event logic.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.58.11.jpeg}
+    \caption{Dropbox.}
+    \label{fig:Designed Form events3}
+\end{figure}
+
+This screenshot shows the Windows Form in running mode with the user entering
+a sample customer name and interacting with the product \texttt{ComboBox}.
+The product list (Laptop, Mouse, Keyboard) is expanded, confirming that the
+UI elements were correctly populated at design time. The remaining controls,
+including the quantity selector, status label, express shipping checkbox, and
+\texttt{Ship Order} button, are also visible. This step verifies that the
+form responds correctly to user input before event processing is triggered.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 15.59.30.jpeg}
+    \caption{placing order.}
+    \label{fig:Designed Form events4}
+\end{figure}
+
+This screenshot shows the application after a valid order has been processed.
+The user has entered a customer name, selected a product, and chosen a valid
+quantity. The status label displays ``Order Processed Successfully'', and a
+popup message box titled \texttt{Order Created} shows the details passed
+through the \texttt{OrderCreated} event, including customer name, product,
+and quantity. This confirms that event chaining and message display logic
+were executed correctly for a valid order.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.00.22.jpeg}
+    \caption{placing order showing customer name.}
+    \label{fig:Designed Form events5}
+\end{figure}
+
+This screenshot shows a second successful order being processed. The user has
+selected a different product (Mouse) and entered a valid quantity. The status
+label reflects successful processing, and an \texttt{Order Created} message
+box displays the order details passed through the \texttt{OrderCreated} event.
+This verifies that the event pipeline functions consistently for multiple
+valid inputs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.01.32.jpeg}
+    \caption{Ship order button.}
+    \label{fig:Designed Form events6}
+\end{figure}
+
+
+This screenshot displays the application after the \texttt{Ship Order} button
+has been pressed. The status label shows ``Product dispatched: Keyboard'',
+indicating that the \texttt{OrderShipped} event was raised and handled
+successfully. This confirms correct implementation of Task~2, where shipping
+logic executes only after a valid order has been confirmed.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.02.18.jpeg}
+    \caption{CheckMarked.}
+    \label{fig:Designed Form events7}
+\end{figure}
+
+This screenshot shows the behaviour when the \texttt{Express Shipping}
+checkbox is selected. After processing the order and clicking the
+\texttt{Ship Order} button, the application triggers both the standard
+shipping handler and the dynamically added express handler. The status
+label confirms dispatch of the selected product, and a popup message box
+displays ``Express delivery initiated!'', indicating that event filtering
+and dynamic subscriber attachment worked correctly.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.03.06.jpeg}
+    \caption{Invalid Input.}
+    \label{fig:Designed Form events8}
+\end{figure}
+
+This screenshot demonstrates the application's response when attempting to
+ship an order without a prior confirmation. Since the quantity entered is
+invalid, the system triggers the \texttt{OrderRejected} event and displays
+the status message ``Order Invalid -- Please retry''. When the user clicks
+\texttt{Ship Order}, a popup message box appears with the warning ``Cannot
+ship! No confirmed order found.'', confirming that the validation and
+shipping restrictions are functioning correctly.
+
+
+\subsection{Discussion and Results}
+
+The application was tested using different input combinations to verify the
+correctness of the event-driven workflow. For a valid order, where the quantity
+was greater than zero, the \texttt{OrderCreated} event successfully triggered the
+validation and confirmation sequence. The status label updated to ``Validated''
+and finally displayed the message confirming that the order was processed for the
+selected customer. The message box correctly presented the order summary, showing
+that both event handlers were invoked as intended.
+
+In contrast, when the quantity was set to zero, the validation handler detected
+the invalid input and immediately raised the \texttt{OrderRejected} event. This
+resulted in the status label displaying the rejection message, demonstrating that
+the system correctly filters out invalid orders and prevents further event
+chaining.
+
+These results confirm that the use of custom \texttt{EventArgs} and chained
+events works as designed, enabling clear separation of responsibilities between
+validation, user notification, and final confirmation. The screenshots included
+above illustrate both successful and unsuccessful scenarios, validating the
+correct behavior of the implemented event pipeline.
+
+
+\newpage
+
+\section{Output Reasoning (Level 0)}
+
+\subsection{Code 1}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.12.04.jpeg}
+    \caption{Level 0 - Code 1.}
+    \label{fig:Designed Form event9}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.12.16.jpeg}
+    \caption{Level 0 - Code 1 Output.}
+    \label{fig:Designed Form event10}
+\end{figure}
+
+The code does not compile.
+
+\textbf{Reasons:}
+
+\begin{itemize}
+    \item \textbf{Delegate Signature Mismatch:}  
+    The delegate \texttt{AuthCallback} is defined to accept a boolean parameter:  
+\begin{verbatim}
+public delegate void AuthCallback(bool validUser);
+\end{verbatim}
+
+    However, the method assigned to this delegate, \texttt{Login()}, takes no parameters:
+\begin{verbatim}
+public static void Login()
+\end{verbatim}
+    This violates the delegate signature, causing a compile-time error stating that no overload of \texttt{Login} matches the delegate type.
+
+    \item \textbf{Missing Namespace and Class Declaration:}  
+    The code snippet is not enclosed within a \texttt{namespace} or a \texttt{class} block, both of which are required for valid C\# code.  
+    C\# methods and delegates cannot exist at the top level without a containing class.
+
+\end{itemize}
+
+
+\subsection{Code 2}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.17.08.jpeg}
+    \caption{Level 0 - Code 2.}
+    \label{fig:02}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.17.17.jpeg}
+    \caption{Level 0 - Code 2 Output.}
+    \label{fig:022}
+\end{figure}
+
+\subsection*{Output Reasoning (Level 1)}
+
+\textbf{Does the code compile?}
+
+The code compiles. The compiler displays nullability warnings because
+\texttt{handler} is initialized to \texttt{null}, but this does not prevent
+execution.
+
+\textbf{Program Output:}
+
+\begin{verbatim}
+A: hello
+B: HELLO
+A: world
+B: WORLD
+\end{verbatim}
+
+\textbf{Explanation:}
+
+\begin{itemize}
+    \item Two lambda expressions are added to the delegate \texttt{handler}:
+    one prints \texttt{"A: <msg>"}, and the other prints \texttt{"B: <msg in upper case>"}.
+    \item Calling \texttt{handler("hello")} invokes both delegates in sequence,
+    producing the first two lines of output.
+    \item The first lambda (the "A" handler) is then removed using
+    \texttt{handler -= ...}.
+    \item Calling \texttt{handler("world")} now invokes only the remaining
+    lambda, producing the last two lines.
+\end{itemize}
+
+\section{Output Reasoning (Level 1)}
+
+\subsection{Code 1}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.24.55.jpeg}
+    \caption{Level 1 - Code 1.}
+    \label{fig:0233}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.25.10.jpeg}
+    \caption{Level 1 - Code 1 Output.}
+    \label{fig:02232}
+\end{figure}
+
+\subsection*{Output Reasoning (Level 1)}
+
+\textbf{Does the code compile?}
+
+The code compiles successfully, but the compiler produces nullability
+warnings because the fields \texttt{txtAge} and \texttt{selectedDate} are
+never assigned and therefore retain their default values.
+
+\textbf{Observed Output:}
+
+\begin{verbatim}
+txtAge is null
+selectedDate is default
+txtAge is null or empty, cannot parse
+Finally block executed
+\end{verbatim}
+
+\textbf{Explanation:}
+
+\begin{itemize}
+    \item \texttt{txtAge} is never initialized, so its value is \texttt{null}.  
+    The first check prints \texttt{"txtAge is null"}.
+    
+    \item \texttt{selectedDate} is also uninitialized, so it contains
+    \texttt{default(DateTime)}, which triggers the message
+    \texttt{"selectedDate is default"}.
+
+    \item Since \texttt{txtAge} is null, the condition
+    \texttt{string.IsNullOrEmpty(txtAge)} is true, and the program prints
+    \texttt{"txtAge is null or empty, cannot parse"}.
+
+    \item No exception is thrown, so the \texttt{finally} block runs and prints
+    \texttt{"Finally block executed"}.
+\end{itemize}
+
+\subsection{Code 2}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.35.08.jpeg}
+    \caption{Level 1 - Code 2.}
+    \label{fig:0233334}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.36.34.jpeg}
+    \caption{Level 1 - Code 2 Output.}
+    \label{fig:02232332}
+\end{figure}
+
+
+\textbf{Program Output:}
+
+\begin{verbatim}
+Step 1
+Step 2
+Caught: Step 2 failed!
+End of Main
+\end{verbatim}
+
+\textbf{Explanation:}
+
+\begin{itemize}
+    \item The delegate \texttt{ops} initially holds three methods in order:
+    \texttt{Step1}, \texttt{Step2}, and \texttt{Step3}.
+    
+    \item Calling \texttt{ops()} first executes \texttt{Step1}, printing:
+    \texttt{Step 1}.
+    
+    \item Next, \texttt{Step2} runs, printing \texttt{Step 2}, then throws an
+    \texttt{InvalidOperationException} with the message \texttt{"Step 2 failed!"}.
+    
+    \item Because the exception occurs inside the combined delegate, execution
+    does not proceed to \texttt{Step3}.
+    
+    \item The exception is caught by the \texttt{catch} block, printing:
+    \texttt{Caught: Step 2 failed!}
+    
+    \item After handling the error, control exits the \texttt{try-catch} block
+    and prints \texttt{End of Main}.
+\end{itemize}
+
+\section{Output Reasoning (Level 2)}
+
+\subsection{Code 1}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.45.48.jpeg}
+    \caption{Level 2 - Code 1.}
+    \label{fig:017e5681334}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.45.37.jpeg}
+    \caption{Level 2 - Code 1 Output.}
+    \label{fig:012232dg}
+\end{figure}
+
+
+\textbf{Program Output:}
+
+\begin{verbatim}
+Base.F(int)
+Derived.F(double)
+\end{verbatim}
+
+\textbf{Explanation:}
+
+\begin{itemize}
+    \item When \texttt{new Base().F(x)} is called, the argument \texttt{x} is an
+    \texttt{int}, and the \texttt{Base} class defines \texttt{F(int)}.
+    Therefore, the call resolves to \texttt{Base.F(int)}.
+
+    \item For the call \texttt{new Derived().F(x)}, overload resolution begins
+    in the \texttt{Derived} class. \texttt{Derived} defines
+    \texttt{F(double)}, but does not define \texttt{F(int)}.
+
+    \item Since an \texttt{int} can be implicitly converted to \texttt{double},
+    the method \texttt{F(double)} in the \texttt{Derived} class is considered a
+    valid match and is selected, even though \texttt{Base} also defines
+    \texttt{F(int)}.
+
+    \item As a result, the calls produce the outputs
+    \texttt{Base.F(int)} and \texttt{Derived.F(double)}.
+\end{itemize}
+
+\subsection{Code 1}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.50.14.jpeg}
+    \caption{Level 2 - Code 2.}
+    \label{fig:017e56w34}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-20 at 16.51.02.jpeg}
+    \caption{Level 2 - Code 2 Output.}
+    \label{fig:45w64356}
+\end{figure}
+
+\subsection*{Output Reasoning}
+
+\textbf{Program Output:}
+
+\begin{verbatim}
+<S1>[1]<C1<S2>[2](Dyn2)<C2<S3>[3](Dyn3)<C3>
+\end{verbatim}
+
+\textbf{Explanation:}
+
+\begin{itemize}
+    \item The \texttt{Run()} method iterates through the values
+    \texttt{1}, \texttt{2}, and \texttt{3}. For each value \texttt{i}, the
+    \texttt{StepStarted} event is raised, then \texttt{[i]} is printed, and
+    finally the \texttt{StepCompleted} event is raised.
+
+    \item The default handler for \texttt{StepStarted} prints
+    \texttt{<S{step}>}. The default handler for \texttt{StepCompleted} prints
+    \texttt{<C{step}>}.
+
+    \item When step \texttt{2} starts, the condition \texttt{e.Step == 2} is
+    true. At that moment, an additional dynamic subscriber is attached to
+    \texttt{StepCompleted}. This subscriber prints \texttt{(Dyn{step})}.
+
+    \item Therefore, from step \texttt{2} onward, \texttt{StepCompleted} has
+    \emph{two} subscribers:
+    \begin{itemize}
+        \item the default \texttt{<C{step}>} handler, and
+        \item the dynamically added \texttt{(Dyn{step})} handler.
+    \end{itemize}
+
+    \item This causes step \texttt{2} and step \texttt{3} to output both
+    \texttt{(Dyn{step})} and \texttt{<C{step}>}, whereas step \texttt{1}
+    only outputs \texttt{<C1>}.
+\end{itemize}
+
+\section*{Discussion and Conclusion}
+
+Across the six programs executed, the lab demonstrated key behaviors of
+delegates, events, and method binding in C\#. The delegate examples showed
+that method signatures must match exactly and that multicast delegates invoke
+their subscribed methods sequentially. The exception-handling example verified
+that an exception in one delegate stops further execution in the invocation list.
+The method overloading example highlighted that overload resolution begins in
+the derived class, even when a base class contains a more specific match.
+Finally, the event-driven workflow illustrated dynamic event subscription,
+where handlers can be added at runtime based on program state. Overall, the
+exercises reinforced how C\# resolves methods, processes events, and manages
+runtime behavior in event-based applications.
+
+
+\end{document}

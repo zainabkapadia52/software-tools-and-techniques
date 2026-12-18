@@ -1,0 +1,16 @@
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.Form1.resources
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.csproj.GenerateResource.cache
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.AssemblyInfoInputs.cache
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.AssemblyInfo.cs
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.csproj.CoreCompileInputs.cache
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\bin\Debug\net8.0-windows\OrderPipeline.exe
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\bin\Debug\net8.0-windows\OrderPipeline.deps.json
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\bin\Debug\net8.0-windows\OrderPipeline.runtimeconfig.json
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\bin\Debug\net8.0-windows\OrderPipeline.dll
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\bin\Debug\net8.0-windows\OrderPipeline.pdb
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.dll
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\refint\OrderPipeline.dll
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.pdb
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\OrderPipeline.genruntimeconfig.cache
+C:\Users\Student\Desktop\lab11 STT\OrderPipeline\OrderPipeline\obj\Debug\net8.0-windows\ref\OrderPipeline.dll
