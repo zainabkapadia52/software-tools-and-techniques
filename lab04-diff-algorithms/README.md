@@ -1,4 +1,4 @@
-# stt-lab4-diff-algorithm-comparison
+# Lab 4: Diff Algorithms on Open-Source Repositories
 
 Lab 4 of Software Tools & Techniques: does the diff algorithm matter? Git can compute diffs with several algorithms. This lab compares **Myers** (the default) and **histogram** on every file change in three Android/Java projects: [OkHttp](https://github.com/square/okhttp), [Picasso](https://github.com/square/picasso) and [Lottie Android](https://github.com/airbnb/lottie-android).
 

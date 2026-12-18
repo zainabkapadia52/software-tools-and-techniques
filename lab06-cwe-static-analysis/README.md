@@ -1,4 +1,4 @@
-# cwe-static-analysis-comparison
+# Lab 6: Evaluating Vulnerability Analysis Tools with the CWE Top 25
 
 Do different static analysis tools find the same kinds of weaknesses? This project runs C/C++ analysers on three open-source libraries, maps every finding to a CWE, and compares the tools by how much of the **CWE Top 25** they cover and how much their findings overlap.
 

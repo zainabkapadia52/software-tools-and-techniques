@@ -1,4 +1,4 @@
-# stt-lab1-git-workflows
+# Lab 1: Introduction to Version Control, Git Workflows and Actions
 
 Lab 1 of Software Tools & Techniques: an introduction to version control, Git workflows and GitHub Actions.
 

@@ -1,4 +1,4 @@
-# stt-lab2-bugfix-commit-mining
+# Lab 2: Commit Message Rectification for Bug-Fixing Commits
 
 Lab 2 of Software Tools & Techniques: mining bug-fix commits from the [Optuna](https://github.com/optuna/optuna) repository and checking how well commit messages describe the code change.
 

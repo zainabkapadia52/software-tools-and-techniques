@@ -1,6 +1,6 @@
-# stt-lab3-code-change-metrics
+# Lab 3: Multi-Metric Bug Context Analysis in Bug-Fix Commits
 
-Lab 3 of Software Tools & Techniques: how big are bug fixes? It builds on the Optuna bug-fix commits from [Lab 2](https://github.com/zainabkapadia52/stt-lab2-bugfix-commit-mining) and measures each change two ways.
+Lab 3 of Software Tools & Techniques: how big are bug fixes? It builds on the Optuna bug-fix commits from [Lab 2](../lab02-commit-message-rectification) and measures each change two ways.
 
 | Script | What it does | Output |
 |---|---|---|

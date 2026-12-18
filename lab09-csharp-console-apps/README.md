@@ -1,4 +1,4 @@
-# csharp-basics
+# Lab 9: C# Console Applications
 
 Introductory C# console programs, one exercise per folder. Each folder is its own .NET 9 project.
 

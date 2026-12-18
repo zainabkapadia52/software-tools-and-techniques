@@ -1,4 +1,4 @@
-# csharp-events-delegates
+# Lab 11: Events and Delegates in C# Windows Forms
 
 A small Windows Forms app that demonstrates **custom events and delegates** in C#.
 
