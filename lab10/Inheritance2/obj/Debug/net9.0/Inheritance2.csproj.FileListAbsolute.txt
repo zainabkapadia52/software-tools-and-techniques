@@ -1,0 +1,14 @@
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/bin/Debug/net9.0/Inheritance2
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/bin/Debug/net9.0/Inheritance2.deps.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/bin/Debug/net9.0/Inheritance2.runtimeconfig.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/bin/Debug/net9.0/Inheritance2.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/bin/Debug/net9.0/Inheritance2.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.GeneratedMSBuildEditorConfig.editorconfig
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.AssemblyInfoInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.AssemblyInfo.cs
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.csproj.CoreCompileInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/refint/Inheritance2.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/Inheritance2.genruntimeconfig.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Inheritance2/obj/Debug/net9.0/ref/Inheritance2.dll

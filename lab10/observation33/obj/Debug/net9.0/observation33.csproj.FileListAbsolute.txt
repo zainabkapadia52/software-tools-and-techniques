@@ -1,0 +1,14 @@
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.GeneratedMSBuildEditorConfig.editorconfig
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.AssemblyInfoInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.AssemblyInfo.cs
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.csproj.CoreCompileInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/bin/Debug/net9.0/observation33
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/bin/Debug/net9.0/observation33.deps.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/bin/Debug/net9.0/observation33.runtimeconfig.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/bin/Debug/net9.0/observation33.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/bin/Debug/net9.0/observation33.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/refint/observation33.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/observation33.genruntimeconfig.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/observation33/obj/Debug/net9.0/ref/observation33.dll

@@ -1,0 +1,14 @@
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/bin/Debug/net9.0/STT
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/bin/Debug/net9.0/STT.deps.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/bin/Debug/net9.0/STT.runtimeconfig.json
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/bin/Debug/net9.0/STT.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/bin/Debug/net9.0/STT.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.GeneratedMSBuildEditorConfig.editorconfig
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.AssemblyInfoInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.AssemblyInfo.cs
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.csproj.CoreCompileInputs.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/refint/STT.dll
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.pdb
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/STT.genruntimeconfig.cache
+/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/STT/obj/Debug/net9.0/ref/STT.dll

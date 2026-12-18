@@ -1,0 +1,1640 @@
+\documentclass[12pt, a4paper]{report}
+
+%==============================================================================
+% PACKAGES
+%==============================================================================
+\usepackage[utf8]{inputenc} % For text encoding
+\usepackage{xcolor}         % For defining custom colors
+\usepackage{tocloft} 
+\usepackage{amsmath}        % For math equations
+\usepackage{hyperref}       % For clickable links in the PDF
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[protrusion=true,expansion=true]{microtype} % load after lmodern
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{parskip} % no paragraph indent, adds space
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{amssymb} % For \checkmark symbol
+\usepackage{float}  % add this to the preamble
+\usepackage{pdfpages}
+
+%==============================================================================
+% DOCUMENT SETUP
+%==============================================================================
+
+% Set page margins
+\geometry{a4paper, margin=1in}
+
+% Define the custom orange color from your title page image
+\definecolor{customOrange}{HTML}{D28A32}
+\definecolor{sectionbar}{HTML}{E9A640} % orange bar color similar to the image
+\definecolor{sectiontext}{HTML}{2B2B2B}
+
+% Setup for hyperref (makes ToC and references clickable)
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% Wide, colored bar style for "section-like" headers
+\newcommand{\sectionbar}[1]{%
+  \vspace{0.6\baselineskip}%
+  \noindent
+  \colorbox{sectionbar}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \textbf{\Large\textsf{#1}}%
+    }%
+  }%
+  \vspace{0.6\baselineskip}
+}
+
+% Body text tweaks
+\setstretch{1.2}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[enumerate]{leftmargin=1.2em}
+
+% Section title spacing (not used directly since we use custom bars)
+\titlespacing*{\section}{0pt}{1ex}{0.6ex}
+
+% Figure captions smaller and tight
+\captionsetup{font=small,labelfont=bf}
+
+% Footer with page number
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\thepage}
+
+%==============================================================================
+% BEGIN DOCUMENT
+%==============================================================================
+\begin{document}
+
+%==============================================================================
+% TITLE PAGE
+% This is a custom title page environment to replicate your image.
+%==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{\fill} % Pushes content down vertically
+    
+    % --- Main Title ---
+    {\color{customOrange}\Huge\bfseries ASSIGNMENT 3}
+    
+    \vspace{0.75cm} % Space between title and subtitle
+    
+    % --- Subtitle ---
+    {\Large\bfseries Software Tools and Techniques for CSE}
+    
+    \vfill % Flexible vertical space
+    
+    % --- Author Info Box ---
+    % \colorbox creates the colored background
+    % \parbox creates a container for the text inside
+    \colorbox{customOrange}{%
+        \parbox{1.0\textwidth}{%
+            \centering
+            \vspace{1em} % Padding top
+            {\Large\color{white} Tejas Lohia and Zainab Kapadia} \\[0.5em] % Your name
+            {\large\color{white} 23110335 and 23110373} % Your ID
+            {\large\color{white} \mbox{\url{https://github.com/TejasLohia21/Lab9_10_23110335_373}}} % GitHub repo link
+            \vspace{1em} % Padding bottom
+        }
+    }
+    
+    \vspace*{\fill} % Pushes the author box up from the bottom
+\end{titlepage}
+
+
+%==============================================================================
+% FRONT MATTER (Table of Contents, etc.)
+%==============================================================================
+% \pagenumbering{arabic}
+
+
+\renewcommand{\cfttoctitlefont}{\hfill} 
+\renewcommand{\cftaftertoctitle}{\hfill}
+{\noindent\colorbox{customOrange}{\parbox{\textwidth}{\vspace{0.4em}\Large\bfseries\color{white}\hspace{1em}TABLE OF CONTENTS\vspace{0.4em}}}}
+
+% --- Generate the list of contents ---
+\tableofcontents 
+
+% ===== insert immediately after \begin{document} =====
+\chapter{Lab 9 - Development of C\# Console Applications}
+\includepdf[pages=-,pagecommand={},fitpaper=true]{/Users/tejasmacipad/Desktop/Third_year/STT/Lab10/Lab9_10_23110335_373/report/23110373_A3.pdf}
+% ===== Lab 7 content starts below this line =====
+
+
+%=================================
+%       LABORATORY SESSION 1
+%=================================
+\chapter{Lab 10 - Object Lifestyle, Inheritance and Event-Driven Programming in C\#}
+% \section{Reaching Definitions Analyzer for C Programs}
+\section{Introduction}
+
+The aim of this laboratory was to provide hands\-on experience to the programming concepts inroduced in lectures through hands-on tasks using classes, inheritance, and event-driven programming in C\#. In this lab we focus on building modular console application that simulate real\-world behaviors, combining delegates, events, and inheritance hierarhy control.
+\
+\section{Tools}
+
+\begin{itemize}
+    \item \textbf{Programming Language:} C\# (C Sharp) --- Used for writing and executing object-oriented programs.
+    \item \textbf{Editor/IDE:} Visual Studio Code --- Used for coding, debugging, and execution with the C\# extension.
+    \item \textbf{Runtime and SDK:} .NET SDK 9.0 --- Provides compiler, runtime, and libraries to build and run C\# applications.
+    \item \textbf{Version Control:} Git and GitHub --- Used to track changes in the code and collaborate efficiently.
+    \item \textbf{Operating System:} macOS --- Environment used for development and running .NET commands.
+\end{itemize}
+
+
+\
+\section{Setup}
+
+To configure GitHub for this project, I had to setup virtual environment on my machine and Visual Studio Code (VS Code) as the code editor. 
+
+\
+\section{Constructor and data control}
+
+Defined a class named Program with the following members\:
+
+\begin{itemize}
+    \item A private integer field data.
+    \item A constructor that initializes data and prints the message "Constructor called".
+    \item A destructor that prints the message "Object Destroyed" when the object is cleaned up.
+    \item A method set\_data(int x) to assign a value to data. A method show\_data to display the value of data.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 10.22.05.jpeg}
+    \caption{Defining keywords for leader identification}
+    \label{fig:diff-example1}
+\end{figure}
+
+
+\subsection{Compilation and Execution}
+
+To compile and run the C\# program, the following commands were used in the terminal:
+
+\subsection*{Method to Compile and Run the C\# Program}
+
+\begin{enumerate}
+    \item Open the terminal and navigate to the desired directory.
+    \item Create a new C\# console project using the following command:
+    \begin{verbatim}
+    dotnet new console -o STT
+    \end{verbatim}
+    This command generates a new folder named \texttt{STT} containing all the necessary files.
+    \item Move into the project directory:
+    \begin{verbatim}
+    cd STT
+    \end{verbatim}
+    \item To compile and run the program, execute:
+    \begin{verbatim}
+    dotnet run
+    \end{verbatim}
+    This command automatically compiles the source file (e.g., \texttt{Program.cs}) and executes the program.
+\end{enumerate}
+
+\subsection{Execution}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 10.31.27.jpeg}
+    \caption{Execution output of the C\# Program class showing constructor and destructor messages.}
+    \label{fig:cs-execution}
+\end{figure}
+
+\begin{itemize}
+    \item The program output shows the sequence of messages printed during execution.
+    \item "Constructor called" indicates that the constructor was invoked when the object was created with the initial value of 10.
+    \item "Data: 10" displays the initial value of the data field.
+    \item "Data: 25" shows the updated value after calling the set\_data method with 25.
+\end{itemize}
+
+\subsection{Code Explanation and execution flow}
+
+The program demonstrates the lifecycle of an object in C\# using constructors and destructors. 
+
+\begin{itemize}
+    \item using System directive includes the System namespace, which contains fundamental classes for basic functionalities.
+    \item class Program defines a class named Program encapsulating data and methods(functions).
+    \item The variable data inside the code is declared to be private, thus restricting direct access from outside the class.
+    \item Constructor Program(int x) initializes the data field with the value passed as an argument and prints "Constructor called" to indicate that an object has been created.
+    \item Destructor ~Program() is defined to print "Object Destroyed" when the object is garbage collected, indicating the cleanup of resources.
+    \item set\_data(int x) method allows setting the value of data from outside the class.
+    \item show\_data() method prints the current value of data to the console.
+    \item Main method is the entry point of the program where an instance of Program is created.
+    \item An object of class Program is created with initial value 10, calling the constructor. show\_data() method is called to display the initial value. set\_data(25) method is called to update the value, and show\_data() is called again to display the updated value.
+    \item The object reference is set to null, making it eligible for garbage collection. GC.Collect() is called to force garbage collection, which invokes the destructor and prints "Object Destroyed".
+\end{itemize}
+
+\newpage
+
+\subsection{Static counter variable}
+
+To keep track of the number of Program objects created, a static counter variable is introduced in the Program class.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 10.58.31.jpeg}
+    \caption{Static counter variable demonstration in Program class.}
+    \label{fig:static-counter}
+\end{figure}
+
+\subsection{Code Explanation}
+
+\begin{itemize}
+    \item A static integer variable counter is declared in the Program class to keep track of the number of objects created.
+    \item The constructor increments the counter each time a new object is instantiated and prints the value.
+    % \item A static method get\_object\_count() is defined to return the current value of the counter.
+    \item destructor decrements the counter when an object is destroyed and prints the value.
+    \item In the Main method, three program objects are created sequentially, demonstrating the incrementing counter.
+    \item The objects are assigned values 10, 20 and 30. After that methods are invoked to display their data.
+    \item Finally, the objects are set to null and garbage collection is forced to demonstrate the decrementing counter as objects are destroyed.
+\end{itemize}
+
+\subsection{Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 11.08.59.jpeg}
+    \caption{Static counter variable demonstration in Program class.}
+    \label{fig:static-counter2}
+\end{figure}
+
+\subsection{Observations and Changes made}
+
+\begin{itemize}
+    \item The code did not print the destructor message initially because the garbage collector may not have run immediately after setting the object references to null.
+    \item This happens because garbage collection in C\# is non-deterministic and runs based on memory pressure and other factors.
+    \item To ensure the destructor message is printed, Several changes have been made in the code.
+\end{itemize}
+
+\subsection{Changes made to ensure destructor message is printed}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 11.16.59.jpeg}
+    \caption{Static counter variable demonstration in Program class.}
+    \label{fig:static-counter3}
+\end{figure}
+
+Now we define another function CreateObjects() which is called fromt the main function
+
+
+\begin{itemize}
+    \item Inside the main function, additionally now we call for the CreateObjects() function which creates the objects and then goes out of scope when the function ends.
+    \item Gc.collect() is called after the function call to force garbage collection.
+    \item We invoke an input reader, to ensure that only when the user presses a key, the program ends. This gives time for the garbage collector to run and call the destructors.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 11.20.21.jpeg}
+    \caption{Demonstration of destructor invocation and static counter update.}
+    \label{fig:destructor-static-counter}
+\end{figure}
+
+\subsection{Final Observations}
+
+\begin{itemize}
+    \item The destructor messages are now printed as expected when the objects go out of scope and garbage collection is forced.
+    \item The static counter variable correctly tracks the number of active Program objects, incrementing on creation and decrementing on destruction.
+    \item This demonstrates the lifecycle of objects in C\# and the use of static variables to maintain class-level state.
+\end{itemize}
+\newpage
+\section{Inheritance and Method Overriding}
+
+In this section, we explore the concepts of inheritance and method overriding in C\# by defining a base class and derived classes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 11.43.32.jpeg}
+    \caption{Inheritance and method overriding demonstration in C\#.}
+    \label{fig:inheritance}
+\end{figure}
+
+% using System;
+
+% class Vehicle
+% {
+%     protected int speed;
+%     protected int fuel;
+
+%     public Vehicle(int speed, int fuel)
+%     {
+%         this.speed = speed;
+%         this.fuel = fuel;
+%     }
+
+%     public virtual void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L");
+%     }
+
+%     public virtual void Drive()
+%     {
+%         fuel -= 5;
+%         Console.WriteLine("Vehicle is moving...");
+%     }
+
+%     static void Main(string[] args)
+%     {
+%         Vehicle v1 = new Vehicle(80, 50);
+%         v1.ShowInfo();
+%         v1.Drive();
+%         v1.ShowInfo();
+%     }
+% }
+
+
+\subsection{Code Explanation and flow}
+
+\begin{itemize}
+    \item using System directive includes the System namespace for basic functionalities.
+    \item class Vehicle defines a base class with protected fields speed and fuel.
+    \item The constructor Vehicle(int speed, int fuel) initializes the speed and fuel fields.
+    \item The \texttt{ShowInfo()} method is declared as \texttt{public virtual} so that it can be overridden by derived classes. The \texttt{virtual} keyword allows subclasses to provide their own implementation of this method, enabling polymorphism in C\#.
+    \item The \texttt{Drive()} method is also declared as \texttt{public virtual}, allowing derived classes to override it with their own behavior.
+    \item Main method is the entry point of the program where an instance of Vehicle is created.
+    \item An object of class Vehicle is created with speed 80 km/h and fuel 50 L. The \texttt{ShowInfo()} method is called to display the initial state. The \texttt{Drive()} method is invoked to simulate driving, which decreases the fuel by 5 L. Finally, \texttt{ShowInfo()} is called again to display the updated state.
+\end{itemize}
+
+\subsection{Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 11.50.29.jpeg}
+    \caption{Execution output of the Vehicle class demonstrating inheritance and method overriding.}
+    \label{fig:inheritance-output}
+\end{figure}
+
+This code demonstrates basic inheritance and polymorphism in C\#, where a base class `Vehicle` defines common behavior that can be overridden by derived classes to provide specialized implementations.
+
+\subsection{Code defining derived class Car}
+
+Code in subfolder \- Inheritance2
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 11.57.36.jpeg}
+    \caption{Derived class Car extending Vehicle with method overriding.}
+    \label{fig:derived-car}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.00.34.jpeg}
+    \caption{Derived class Car extending Vehicle with method overriding.}
+    \label{fig:derived-car2}
+\end{figure}
+
+
+
+% using System;
+
+% class Vehicle
+% {
+%     protected int speed;
+%     protected int fuel;
+
+%     public Vehicle(int speed, int fuel)
+%     {
+%         this.speed = speed;
+%         this.fuel = fuel;
+%     }
+
+%     public virtual void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L");
+%     }
+
+%     public virtual void Drive()
+%     {
+%         fuel -= 5;
+%         Console.WriteLine("Vehicle is moving...");
+%     }
+% }
+
+% class Car : Vehicle
+% {
+%     private int passengers;
+
+%     public Car(int speed, int fuel, int passengers) : base(speed, fuel)
+%     {
+%         this.passengers = passengers;
+%     }
+
+%     public override void Drive()
+%     {
+%         fuel -= 10;
+%         Console.WriteLine("Car is moving with passengers...");
+%     }
+
+%     public override void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L, Passengers: {passengers}");
+%     }
+% }
+
+% class Program
+% {
+%     static void Main(string[] args)
+%     {
+%         Vehicle v1 = new Vehicle(80, 50);
+%         v1.ShowInfo();
+%         v1.Drive();
+%         v1.ShowInfo();
+
+%         Console.WriteLine();
+
+%         Car c1 = new Car(120, 60, 4);
+%         c1.ShowInfo();
+%         c1.Drive();
+%         c1.ShowInfo();
+%     }
+% }
+
+\subsection{Code Explanation and flow of derived class Car}
+
+The derived class `Car` extends the base class `Vehicle` and demonstrates method overriding. Here's a breakdown of its components:
+
+\begin{itemize}
+    \item class Car : Vehicle defines a derived class Car that inherits from the base class Vehicle.
+    \item A private integer field passengers is added to store the number of passengers in the car.
+    \item The constructor Car(int speed, int fuel, int passengers) initializes the inherited fields speed and fuel using the base keyword to call the base class constructor. It also initializes the passengers field.
+    \item The Drive() method is overridden using the override keyword to provide a specialized implementation for cars. In this case, driving a car decreases fuel by 10 L instead of 5 L, and a different message is printed.
+    \item The ShowInfo() method is also overridden to include the number of passengers in the output.
+    \item In the Main method, an instance of Car is created with speed 120 km/h, fuel 60 L, and 4 passengers. The ShowInfo() method is called to display the initial state. The Drive() method is invoked to simulate driving, which decreases the fuel by 10 L. Finally, ShowInfo() is called again to display the updated state.  
+\end{itemize}
+
+\subsection{Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.08.24.jpeg}
+    \caption{Execution output of the Car class demonstrating inheritance and method overriding.}
+    \label{fig:car-output}
+\end{figure}
+
+\subsection{Observations}
+% \subsection{Observa tions}
+
+\begin{itemize}
+    \item The output shows that both the base and derived class methods are functioning as intended.
+    \item For the \textbf{Vehicle} object, calling \texttt{Drive()} reduces fuel by \textbf{5 L} and displays ``Vehicle is moving...''.
+    \item For the \textbf{Car} object, the overridden \texttt{Drive()} method reduces fuel by \textbf{10 L} and displays ``Car is moving with passengers...''.
+    \item The overridden \texttt{ShowInfo()} in \texttt{Car} also includes the number of passengers, confirming successful inheritance and method overriding.
+\end{itemize}
+
+\subsection{Derived class Truck}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.15.32.jpeg}
+    \caption{Derived class Truck extending Vehicle with method overriding.}
+    \label{fig:derived-truck}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.15.42.jpeg}
+    \caption{Derived class Truck extending Vehicle with method overriding - Main}
+    \label{fig:truck-derived-main}
+\end{figure}
+
+Code is in subfolder \- Inheritance\_truck
+
+\subsection{Code Explanation and flow of derived class Truck}
+
+% using System;
+
+% class Vehicle
+% {
+%     protected int speed;
+%     protected int fuel;
+
+%     public Vehicle(int speed, int fuel)
+%     {
+%         this.speed = speed;
+%         this.fuel = fuel;
+%     }
+
+%     public virtual void Drive()
+%     {
+%         fuel -= 5;
+%         Console.WriteLine("Vehicle is moving...");
+%     }
+
+%     public virtual void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L");
+%     }
+% }
+
+% class Truck : Vehicle
+% {
+%     private int cargoWeight;
+
+%     public Truck(int speed, int fuel, int cargoWeight) : base(speed, fuel)
+%     {
+%         this.cargoWeight = cargoWeight;
+%     }
+
+%     public override void Drive()
+%     {
+%         fuel -= 15;
+%         Console.WriteLine("Truck is moving with cargo...");
+%     }
+
+%     public override void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L, Cargo Weight: {cargoWeight} kg");
+%     }
+% }
+
+% class Program
+% {
+%     static void Main()
+%     {
+%         Truck t = new Truck(90, 100, 5000);
+%         t.ShowInfo();
+%         t.Drive();
+%         t.ShowInfo();
+%     }
+% }
+
+The derived class `Truck` extends the base class `Vehicle` and demonstrates method overriding.
+
+\begin{itemize}
+    \item class Truck : Vehicle defines a derived class Truck that inherits from the base class Vehicle.
+    \item A private integer field cargoWeight is added to store the weight of the cargo in the truck.
+    \item The constructor Truck(int speed, int fuel, int cargoWeight) initializes the inherited fields speed and fuel using the base keyword to call the base class constructor. It also initializes the cargoWeight field.
+    \item The Drive() method is overridden using the override keyword to provide a specialized implementation for trucks. In this case, driving a truck decreases fuel by 15 L instead of 5 L, and a different message is printed.
+    \item The ShowInfo() method is also overridden to include the cargo weight in the output.
+    \item In the Main method, an instance of Truck is created with speed 90 km/h, fuel 100 L, and cargo weight 5000 kg. The ShowInfo() method is called to display the initial state. The Drive() method is invoked to simulate driving, which decreases the fuel by 15 L. Finally, ShowInfo() is called again to display the updated state.
+    \item The Truck class demonstrates polymorphism, as it can be treated as a Vehicle type while still exhibiting its specialized behavior.
+\end{itemize}
+
+\subsection{Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.20.39.jpeg}
+    \caption{Execution output of the Truck class demonstrating inheritance and method overriding.}
+    \label{fig:truck-output}
+\end{figure}
+
+\subsection{Observations}
+
+The output confirms that the \texttt{Truck} class successfully overrides the base class methods. When \texttt{Drive()} is called, the truck consumes \textbf{15 L of fuel} and prints ``Truck is moving with cargo,'' showing specialized behavior. The \texttt{ShowInfo()} method also correctly displays the \textbf{cargo weight} along with speed and fuel. This demonstrates \textbf{inheritance}, \textbf{method overriding}, and \textbf{polymorphism}.
+
+\subsection{Final code and demonstration}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.24.37.jpeg}
+    \caption{Demonstration of inheritance: Vehicle, Car, and Truck objects.}
+    \label{fig:inheritance-demo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.24.51.jpeg}
+    \caption{Demonstration of inheritance: Vehicle, Car, and Truck objects.}
+    \label{fig:inheritance-demo2}
+\end{figure}
+
+% using System;
+
+% class Vehicle
+% {
+%     protected int speed;
+%     protected int fuel;
+
+%     public Vehicle(int speed, int fuel)
+%     {
+%         this.speed = speed;
+%         this.fuel = fuel;
+%     }
+
+%     public virtual void Drive()
+%     {
+%         fuel -= 5;
+%         Console.WriteLine("Vehicle is moving...");
+%     }
+
+%     public virtual void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L");
+%     }
+% }
+
+% class Car : Vehicle
+% {
+%     private int passengers;
+
+%     public Car(int speed, int fuel, int passengers) : base(speed, fuel)
+%     {
+%         this.passengers = passengers;
+%     }
+
+%     public override void Drive()
+%     {
+%         fuel -= 10;
+%         Console.WriteLine("Car is moving with passengers...");
+%     }
+
+%     public override void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L, Passengers: {passengers}");
+%     }
+% }
+
+% class Truck : Vehicle
+% {
+%     private int cargoWeight;
+
+%     public Truck(int speed, int fuel, int cargoWeight) : base(speed, fuel)
+%     {
+%         this.cargoWeight = cargoWeight;
+%     }
+
+%     public override void Drive()
+%     {
+%         fuel -= 15;
+%         Console.WriteLine("Truck is moving with cargo...");
+%     }
+
+%     public override void ShowInfo()
+%     {
+%         Console.WriteLine($"Speed: {speed} km/h, Fuel: {fuel} L, Cargo Weight: {cargoWeight} kg");
+%     }
+% }
+
+% class Program
+% {
+%     static void Main()
+%     {
+%         Vehicle[] vehicles = new Vehicle[3];
+%         vehicles[0] = new Vehicle(80, 50);
+%         vehicles[1] = new Car(120, 60, 4);
+%         vehicles[2] = new Truck(90, 100, 5000);
+
+%         foreach (Vehicle v in vehicles)
+%         {
+%             v.ShowInfo();
+%             v.Drive();
+%             v.ShowInfo();
+%             Console.WriteLine();
+%         }
+%     }
+% }
+
+\subsection{Explanation of Code}
+
+The final code demonstrates the use of inheritance and polymorphism in C\# by creating an array of Vehicle objects that includes instances of Vehicle, Car, and Truck. 
+
+\begin{itemize}
+    \item An array vehicles of type Vehicle is created to hold different types of vehicles.
+    \item The array is populated with one Vehicle, one Car, and one Truck object.
+    \item A foreach loop iterates over each vehicle in the array, calling the ShowInfo() and Drive() methods.
+    \item Due to polymorphism, the appropriate overridden methods for Car and Truck are invoked, demonstrating dynamic method dispatch.
+    \item This approach showcases how a common interface (Vehicle) can be used to manage different derived types (Car and Truck) seamlessly.
+\end{itemize}
+
+\subsection{Final Output}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.33.02.jpeg}
+    \caption{Final output demonstrating polymorphism with Vehicle, Car, and Truck objects.}
+    \label{fig:final-inheritance-output}
+\end{figure}
+
+
+\subsection{Observations}
+
+\begin{itemize}
+    \item When all objects (\texttt{Vehicle}, \texttt{Car}, and \texttt{Truck}) are stored in a \texttt{Vehicle[]} array and accessed through base-class references, the program correctly invokes the \textbf{overridden methods} of each derived class at runtime.
+    \item This behavior confirms \textbf{runtime polymorphism} in C\#, where the method executed depends on the \textbf{actual object type} rather than the reference type.
+    \item It demonstrates how inheritance and virtual methods enable \textbf{dynamic method binding}, allowing flexible and extensible code design.
+\end{itemize}
+
+
+
+
+\section{Observations, Discussions and Conclusion}
+
+In C\#, \textbf{method overriding} allows a derived class to provide its own implementation of a method defined in the base class. To enable overriding:
+\begin{itemize}
+    \item The base class method must be marked as \texttt{virtual}.
+    \item The derived class must use the \texttt{override} keyword.
+\end{itemize}
+
+\begin{verbatim}
+public virtual void Drive() { ... }   % base class method
+public override void Drive() { ... }  % derived class method
+\end{verbatim}
+
+\subsection{How Overriding Changes Method Behavior}
+
+In the \texttt{Vehicle} class, the \texttt{Drive()} method reduces fuel by 5~L and prints ``Vehicle is moving...''. When overridden:
+\begin{itemize}
+    \item \texttt{Car}'s \texttt{Drive()} reduces fuel by 10~L and prints ``Car is moving with passengers...''.
+    \item \texttt{Truck}'s \texttt{Drive()} reduces fuel by 15~L and prints ``Truck is moving with cargo...''.
+\end{itemize}
+
+Thus, overriding changes the method's behavior for each type, even though the method name remains the same.
+
+\subsection{Base-Class References and Runtime Behavior}
+
+When derived class objects are stored in base class references (e.g., a \texttt{Vehicle[]} array), C\# automatically calls the correct derived class version of the overridden method at runtime:
+\begin{verbatim}
+Vehicle v = new Car(120, 60, 4);
+v.Drive();  % calls Car's Drive(), not Vehicle's Drive()
+\end{verbatim}
+
+This is due to \textbf{runtime polymorphism}: the actual object type determines which method is executed, not the reference type.
+
+\subsection{Summary}
+
+Overriding enables derived classes to redefine base-class methods for specialized behavior. When base-class references point to derived objects, the overridden methods are invoked based on the object's actual type at runtime. This feature, known as \textbf{runtime polymorphism}, supports flexible and extensible object-oriented program design.
+
+\newpage
+
+
+\section{Output Reasoning \- 1}
+
+\subsection{Code 1.1}
+
+Code 1 in subfolder \textbf{Observation11}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.42.24.jpeg}
+    \caption{Code - 1.1} 
+    \label{fig:diff-example-11}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.42.33.jpeg}
+    \caption{Output - 1.1}
+    \label{fig:diff-output-11}
+\end{figure}
+
+\textbf{Output Reasoning:}
+
+% using System;
+% int a = 3;
+% int b = a++;
+% Console.WriteLine($"a is {+a++}, b is {-++b}");
+% int c = 3;
+% int d = ++c;
+% Console.WriteLine($"c is {-c--}, d is {~d}");
+
+
+\begin{itemize}
+    \item variable a is declared and assigned the value 3.
+    \item variable b is assigned the value of a before incrementing a (post-increment)
+    \item The first Console.WriteLine prints the value of a after post-increment (4) and the value of b after pre-increment (4). 
+    \item variable c is declared and assigned the value 3.
+    \item variable d is assigned the value of c after pre-increment (4).
+    \item The second Console.WriteLine prints the value of c after pre-decrement (3) and the bitwise NOT of d (~4 = -5).
+\end{itemize}
+
+\subsection{Code 1.2}
+
+Code 1.2 in subfolder \textbf{Observation12}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.51.39.jpeg}
+    \caption{Code - 1.2} 
+    \label{fig:diff-example-12}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 12.51.47.jpeg}
+    \caption{Output - 1.2}
+    \label{fig:diff-output-12}
+\end{figure}
+
+
+\textbf{Output Reasoning}
+
+% using System;
+% class Program
+% {
+%     int age;
+%     Program() => age = age == 0 ? age + 1 : age - 1;
+%     static void Main()
+%     {
+%         int k = "010%".Replace('0', '%').Length;
+%         Console.Write("[" + (k << ++new Program().age).ToString() + "]");
+%         Console.Write("[" + "010%".Split('1')[1][0] + "]");
+%         Console.Write("[" + "010%".Split('0')[1][0] + "]");
+%         Console.Write("[" + int.Parse(Convert.ToString("123".ToCharArray()[~-1])) + "]");
+%     }
+% }
+
+\begin{itemize}
+    \item The program defines a class Program with an integer field age, which is initially 0 by default.
+    \item The constructor sets age to 1, as the expression age = age == 0 ? age + 1 : age - 1 evaluates to 1 when age is 0.
+    \item Inside the Main method, the length of the string "010\%" after replacing '0' with '\%' is calculated, resulting in 4.
+    \item The first Console.Write prints the result of left-shifting k (4) by the incremented value of age (2), giving 4 << 2 = 16, hence [16].
+    \item The second Console.Write splits the string "010\%" by '1', giving the array ["0", "0\%"], and retrieves the first character of the second part ("0\%"), which is '0'.
+    \item The third Console.Write splits the string "010\%" by '0', giving ["", "1", "\%"], and retrieves the first character of the second part ("1"), which is '1'.
+    \item The fourth Console.Write converts the string "123" to a character array ['1', '2', '3'], then accesses index 0 (since ~-1 equals 0 in C\#), retrieving '1'. It converts this character to a string and parses it as an integer, resulting in 1.
+    \item The final output is a concatenation of these results: [16][0][1][1].
+\end{itemize}
+
+\newpage
+
+\subsection{Code 1.3}
+
+Code 1.3 in subfolder \textbf{Observation13}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 13.45.19.jpeg}
+    \caption{Code - 1.3} 
+    \label{fig:diff-example-13}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 13.45.28.jpeg}
+    \caption{Output - 1.3}
+    \label{fig:diff-output-13}
+\end{figure}
+
+\textbf{Output Reasoning}
+
+\begin{itemize}
+    \item The array \texttt{nums} is initialized as \texttt{\{0, 1, 0, 3, 12\}}.
+    \item A pointer variable \texttt{pos} is used to track the position where the next non-zero element should be placed.
+    \item As the loop iterates:
+    \begin{enumerate}
+        \item When \texttt{i = 0}, \texttt{nums[0]} is 0, so no swap occurs.
+        \item When \texttt{i = 1}, \texttt{nums[1]} is 1. It is swapped with \texttt{nums[pos]} (which is \texttt{nums[0]}), resulting in \texttt{\{1, 0, 0, 3, 12\}} and \texttt{pos = 1}.
+        \item When \texttt{i = 2}, \texttt{nums[2]} is 0, so no change.
+        \item When \texttt{i = 3}, \texttt{nums[3]} is 3. It swaps with \texttt{nums[pos]} (which is \texttt{nums[1]}), giving \texttt{\{1, 3, 0, 0, 12\}} and \texttt{pos = 2}.
+        \item When \texttt{i = 4}, \texttt{nums[4]} is 12. It swaps with \texttt{nums[pos]} (which is \texttt{nums[2]}), giving the final array \texttt{\{1, 3, 12, 0, 0\}}.
+    \end{enumerate}
+    \item Thus, all zeros are moved to the end, and the final output printed is:
+    \[
+    \texttt{1, 3, 12, 0, 0}
+    \]
+\end{itemize}
+
+\newpage
+
+\section{Output Reasoning \- 2}
+
+\subsection{Code 2.1}
+
+Code 2.1 in subfolder \textbf{Observation21}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 13.52.35.jpeg}
+    \caption{Code - 2.1} 
+    \label{fig:diff-example-21}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 13.52.49.jpeg}
+    \caption{Output - 2.1}
+    \label{fig:diff-output-21}
+\end{figure}
+
+\textbf{Output Reasoning}
+
+\begin{itemize}
+    \item The program defines a class \texttt{Program} with an integer field \texttt{age}, initialized to 0 by default.
+    \item The constructor sets \texttt{age} to 1 using the conditional expression 
+    \[
+    \texttt{age = (age == 0) ? age + 1 : age - 1;}
+    \]
+    \item In the \texttt{Main} method, the string \texttt{"010\%"} is processed:
+    \begin{enumerate}
+        \item Replacing all occurrences of \texttt{'0'} with \texttt{'\%'} produces \texttt{"\%\%\%"}, whose length is 4. Thus, \texttt{k = 4.}
+        \item In the first output, \texttt{new Program().age} initializes \texttt{age} to 1, and \texttt{++new Program().age} increments it to 2. 
+        The expression \texttt{k << 2} shifts 4 left by 2 bits, resulting in 16. Hence, the first output is \texttt{[16]}.
+        \item The second output splits \texttt{"010\%"} by \texttt{'1'}, producing \texttt{["0", "0\%"]}. 
+        Accessing the first character of the second part (\texttt{"0\%"}) gives \texttt{'0'}, resulting in \texttt{[0]}.
+        \item The third output splits \texttt{"010\%"} by \texttt{'0'}, producing \texttt{["", "1", "\%"]}. 
+        Accessing the first character of the second part (\texttt{"1"}) gives \texttt{'1'}, resulting in \texttt{[1]}.
+        \item The final output converts the string \texttt{"123"} to a character array \texttt{['1', '2', '3']}. 
+        The expression \texttt{~-1} (bitwise NOT of \texttt{-1}) evaluates to 0, so the character at index 0 is \texttt{'1'}. 
+        It is converted to a string and parsed as an integer, giving \texttt{1}, hence \texttt{[1]}.
+    \end{enumerate}
+    \item The final concatenated output is:
+    \[
+    \texttt{[16][0][1][1]}
+    \]
+\end{itemize}
+
+% \newpage
+
+\subsection{Code 2.2}
+
+Code 2.2 in subfolder \textbf{Observation22}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 17.52.41.jpeg}
+    \caption{Output - 2.2}
+    \label{fig:diff-output-22}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 17.51.48.jpeg}
+    \caption{Code - 2.2} 
+    \label{fig:diff-example-22}
+\end{figure}
+
+\textbf{Output Explanation}
+
+% \subsection{Code Explanation}
+
+The given C\# program demonstrates the use of \textbf{constructors}, \textbf{loops}, and \textbf{expression-bodied members}. It also highlights how variables are incremented and passed between constructors.
+
+\begin{enumerate}
+    \item \textbf{Class Definition:}
+    \begin{verbatim}
+    class Program
+    {
+        int f;
+        ...
+    }
+    \end{verbatim}
+    The class \texttt{Program} contains an integer field \texttt{f}, two constructors, and the \texttt{Main()} method.
+
+    \item \textbf{Constructors:}
+    \begin{verbatim}
+    Program() => f = 0;
+    Program(int x) => f = x;
+    \end{verbatim}
+    These are expression-bodied constructors.  
+    The parameterless constructor initializes \texttt{f = 0}, while the parameterized one initializes \texttt{f} with the value passed as an argument.
+
+    \item \textbf{Program Execution (Main Method):}
+    \begin{verbatim}
+    public static void Main(string[] args)
+    \end{verbatim}
+    The execution begins from the \texttt{Main()} method. It is divided into three runs:
+
+    \begin{itemize}
+        \item \textbf{Run 1: Object Creation and Loop Execution}
+        \begin{verbatim}
+        Program p = new Program(new int() + "0".Length);
+        \end{verbatim}
+        Here, \texttt{new int()} initializes an integer with value \texttt{0}, and \texttt{"0".Length} returns \texttt{1}.  
+        Their sum is \texttt{1}, so the constructor \texttt{Program(1)} sets \texttt{f = 1}.
+
+        Next, a complex for-loop is executed:
+        \begin{verbatim}
+        for (int i = 0, _ = i; i < 5 && ++p.f >= 0; i++, Console.WriteLine(p.f++)) ;
+        \end{verbatim}
+        - The loop runs 5 times as \texttt{i} goes from 0 to 4.  
+        - In each iteration, \texttt{p.f} is pre-incremented before checking the condition and post-incremented when printing.
+        - Thus, \texttt{p.f} takes the values: 2, 4, 6, 8, and 10 when printed.
+
+        After the loop, two nested blocks follow:
+        \begin{verbatim}
+        for (; p.f == 0;) ;
+        {
+            Console.WriteLine(p.f);
+        }
+        \end{verbatim}
+        Since \texttt{p.f} is not zero, the loop does not run, but the final print statement outside the loop prints \texttt{11}.
+
+        The output of this phase is:
+        \begin{verbatim}
+        run 1
+        2
+        4
+        6
+        8
+        10
+        11
+        \end{verbatim}
+
+        \item \textbf{Run 2: Reinitializing with Existing Value}
+        \begin{verbatim}
+        p = new Program(p.f);
+        \end{verbatim}
+        The current value of \texttt{p.f} (which is 11) is passed to the constructor.  
+        The program prints:
+        \begin{verbatim}
+        run 2
+        11
+        \end{verbatim}
+
+        \item \textbf{Run 3: Using Default Constructor}
+        \begin{verbatim}
+        p = new Program();
+        \end{verbatim}
+        The parameterless constructor sets \texttt{f = 0}, and the program prints:
+        \begin{verbatim}
+        run 3
+        0
+        \end{verbatim}
+    \end{itemize}
+
+    \item \textbf{Final Output:}
+    \begin{verbatim}
+    run 1
+    2
+    4
+    6
+    8
+    10
+    11
+
+    run 2
+    11
+
+    run 3
+    0
+    \end{verbatim}
+\end{enumerate}
+
+\noindent
+This program cleverly demonstrates the use of multiple constructors, loop logic, and the sequencing of increments, showing how the value of the instance variable \texttt{f} evolves across different program runs.
+
+
+\subsection{Code 2.3}
+
+Code 2.3 in subfolder \textbf{Observation23}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.08.02.jpeg}
+    \caption{Code - 2.3}
+    \label{fig:diff-output-23}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.08.11.jpeg}
+    \caption{Output - 2.3} 
+    \label{fig:diff-example-23}
+\end{figure}
+
+\textbf{Output Explanation}
+
+\begin{itemize}
+    \item The program demonstrates \textbf{method overriding}, \textbf{delegates and events}, and the \textbf{null-conditional operator (?.)} in C\#.
+
+    \item The class \texttt{A} defines a virtual method \texttt{f1()}, which prints \texttt{"f1"}.
+
+    \item The class \texttt{B} inherits from \texttt{A} and \textbf{overrides} \texttt{f1()} to print \texttt{"f2"}.  
+    This shows how overriding changes the behavior of a base-class method in a derived class.
+
+    \item In the \texttt{Main()} method:
+    \begin{itemize}
+        \item A \texttt{Program} object \texttt{p} is created.
+        \item Two event handlers are attached to \texttt{handler}:
+        \begin{itemize}
+            \item \texttt{(new A()).f1} — calls \texttt{A}'s implementation, printing \texttt{f1}.
+            \item \texttt{(new B()).f1} — calls \texttt{B}'s overridden method, printing \texttt{f2}.
+        \end{itemize}
+        \item When \texttt{p.handler?.Invoke()} executes, both methods are invoked in order, producing:
+        \[
+        f1, \quad f2
+        \]
+        \item Both handlers are then unsubscribed using the \texttt{-=} operator.
+    \end{itemize}
+
+    \item The method \texttt{destroy()} is then called on \texttt{p}.
+    \begin{itemize}
+        \item The static variable \texttt{i} starts at 0.
+        \item The function prints the value of \texttt{i} and recursively increments it until \texttt{i == 6}.
+        \item Hence, it prints:
+        \[
+        0, 1, 2, 3, 4, 5
+        \]
+    \end{itemize}
+
+    \item Next, \texttt{p} is set to \texttt{null} and \texttt{i = -6}.
+    \item The call \texttt{p?.destroy()} safely checks for null and does not throw an exception.
+    \item Then, a new \texttt{Program()} object is created, and \texttt{destroy()} runs again.
+        \begin{itemize}
+            \item Starting from \texttt{i = -6}, it prints all values until \texttt{i = 6}:
+            \[
+            -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5
+            \]
+        \end{itemize}
+\end{itemize}
+
+
+\section{Output Reasoning 3}
+
+
+\subsection{Code 3.1}
+
+Code 3.1 in subfolder \textbf{Observation31}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.22.00.jpeg}
+    \caption{Code - 3.1} 
+    \label{fig:diff-example-31}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.22.20.jpeg}
+    \caption{Output - 3.1}
+    \label{fig:diff-output-31}
+\end{figure}
+
+\textbf{Output Explanation}
+
+
+\begin{itemize}
+
+    \item The base class \texttt{Institute} defines:
+    \begin{itemize}
+        \item An internal integer field \texttt{i = 7}.
+        \item A constructor that prints \texttt{"1"}.
+        \item A virtual method \texttt{info()} that prints \texttt{"2"}.
+    \end{itemize}
+
+    \item The derived class \texttt{IITGN} extends \texttt{Institute} and:
+    \begin{itemize}
+        \item Defines its own field \texttt{i = 8}, which \textbf{hides} the base-class field.
+        \item Provides two constructors:
+        \begin{itemize}
+            \item \texttt{IITGN()} — prints \texttt{"3"}.
+            \item \texttt{IITGN(int i)} — prints \texttt{"4"}.
+        \end{itemize}
+        \item Overrides the \texttt{info()} method to print \texttt{"5"}.
+    \end{itemize}
+
+    \item The program execution proceeds as follows:
+    \begin{enumerate}
+        \item The first \texttt{Console.Write("6")} prints:
+        \[
+        6
+        \]
+        
+        \item \texttt{Institute ins1 = new Institute();}  
+        Calls the base-class constructor, printing:
+        \[
+        1
+        \]
+        \item \texttt{ins1.info();}  
+        Calls \texttt{Institute.info()}, printing:
+        \[
+        2
+        \]
+        Thus far, the output is: \texttt{612}.
+        
+        \item \texttt{IITGN ab101 = new IITGN(3);}  
+        \begin{itemize}
+            \item Since \texttt{IITGN(int i)} does not explicitly call a base constructor, the base \texttt{Institute()} constructor is implicitly called first, printing \texttt{"1"}.
+            \item Then the derived-class constructor prints \texttt{"4"}.
+        \end{itemize}
+        The output now becomes:
+        \[
+        61214
+        \]
+        
+        \item \texttt{ab101 = new IITGN();}  
+        \begin{itemize}
+            \item Again, the base constructor runs first (\texttt{"1"}), followed by the derived constructor (\texttt{"3"}).
+        \end{itemize}
+        Output so far:
+        \[
+        6121413
+        \]
+        
+        \item \texttt{ab101.info();}  
+        Since \texttt{info()} is overridden, the derived-class version is invoked, printing:
+        \[
+        5
+        \]
+        Combined, the first line of output is:
+        \[
+        \boxed{61214135}
+        \]
+        
+        \item \texttt{Console.WriteLine(ab101.i);}  
+        Accesses the derived-class field \texttt{i = 8}, printing:
+        \[
+        8
+        \]
+        
+        \item \texttt{Console.WriteLine(~(((Institute)ab101).i));}  
+        The cast to \texttt{Institute} accesses the \textbf{hidden} base-class field \texttt{i = 7}.  
+        Applying the bitwise NOT operator:
+        \[
+        \sim 7 = -8
+        \]
+        Hence, this prints:
+        \[
+        -8
+        \]
+    \end{enumerate}
+\end{itemize}
+
+
+
+
+
+
+\subsection{Code 3.2}
+
+Code 3.2 in subfolder \textbf{Observation32}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.29.26.jpeg}
+    \caption{Code - 3.2} 
+    \label{fig:diff-example-32}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.29.37.jpeg}
+    \caption{Output - 3.2}
+    \label{fig:diff-output-32}
+\end{figure}
+
+\textbf{Output Explanation}
+
+% \begin{itemize}
+%     \item \textbf{Run 1 — why exactly \texttt{fun1()} then \texttt{fun2()}:} \\
+%     \texttt{obj1} is first set to reference \texttt{Fun1}. The subsequent \texttt{obj1 += Fun2} appends \texttt{Fun2} to the list, so the list is \([Fun1, Fun2]\). Invoking \texttt{obj1()} calls each target in order of addition. \emph{Critically}, the order matters: because \texttt{Fun1} is first, its side effect (printing) appears before \texttt{Fun2}'s. If \texttt{Fun1} throws an exception, \texttt{Fun2} would not run — multicast delegates do not isolate failures.
+
+%     \item \textbf{Run 2 — why \texttt{fun2()} then \texttt{fun1()}:} \\
+%     \texttt{obj2} is initialized to \texttt{Fun2} and then \texttt{+= Fun1} appends \texttt{Fun1}, producing \([Fun2, Fun1]\). Invocation therefore follows that order. Both have smae two methods but reversed output because of the order of addition.
+
+%     \item \textbf{Run 3 — why only \texttt{fun1()} remains:} \\
+%     The statement \texttt{obj2 -= Fun2} removes the last occurrence of \texttt{Fun2} from \texttt{obj2}'s invocation list. After removal the list contains only \texttt{Fun1}, so invoking \texttt{obj2()} prints only \texttt{fun1()}. %\emph{Important subtlety:} removal matches methods by signature and target; if there were multiple identical entries, \(\,\texttt{-=}\,\) removes the last matching entry, not all of them.
+
+%     \item \textbf{Additional critical observations and pitfalls:}
+%     \begin{itemize}
+%         \item Multicast delegates execute targets sequentially on the calling thread — long-running or blocking calls in an earlier target delay later ones.
+%         \item Exceptions in any invoked method short-circuit the remainder of the invocation list unless explicitly handled; this affects correctness and side-effects ordering.
+%         \item Because these are \texttt{static} methods, there is no instance-target complexity here — but with instance methods the target object identity matters for removal to succeed.
+%         \item If reproducibility or ordering is important in a real program, explicitly control the order of additions or avoid multicast delegates for side-effectful sequences; consider invoking methods individually to handle errors per-call.
+%     \end{itemize}
+% \end{itemize}
+
+
+\begin{itemize}
+    \item The program defines a delegate \texttt{mydel} which can refer to any method with no parameters and no return type.
+
+    \item Two static methods are defined inside the class:
+    \begin{itemize}
+        \item \texttt{Fun1()} prints \texttt{"fun1()"}.
+        \item \texttt{Fun2()} prints \texttt{"fun2()"}.
+    \end{itemize}
+
+    \item In the \texttt{Main()} method:
+    \begin{itemize}
+        \item \textbf{Step 1: Creating and invoking \texttt{obj1}}
+        \begin{itemize}
+            \item \texttt{obj1} is first assigned to \texttt{Fun1}.
+            \item Then, using \texttt{+=}, \texttt{Fun2} is added to the same delegate.
+            \item So, the invocation list of \texttt{obj1} = [Fun1, Fun2].
+            \item Calling \texttt{obj1()} executes both in order:
+            \begin{enumerate}
+                \item \texttt{Fun1()} → prints \texttt{"fun1()"}
+                \item \texttt{Fun2()} → prints \texttt{"fun2()"}
+            \end{enumerate}
+            \item Hence after \texttt{Console.WriteLine("run 1");}, the output sequence is:
+            \begin{verbatim}
+            run 1
+            fun1()
+            fun2()
+            \end{verbatim}
+        \end{itemize}
+
+        \item \textbf{Step 2: Creating and invoking \texttt{obj2}}
+        \begin{itemize}
+            \item \texttt{obj2} is assigned to \texttt{Fun2} first.
+            \item Then \texttt{Fun1} is added: invocation list = [Fun2, Fun1].
+            \item When \texttt{obj2()} is invoked:
+            \begin{enumerate}
+                \item \texttt{Fun2()} → prints \texttt{"fun2()"}
+                \item \texttt{Fun1()} → prints \texttt{"fun1()"}
+            \end{enumerate}
+            \item Hence the output for this part:
+            \begin{verbatim}
+            run 2
+            fun2()
+            fun1()
+            \end{verbatim}
+        \end{itemize}
+
+        \item \textbf{Step 3: Removing a method from \texttt{obj2}}
+        \begin{itemize}
+            \item The statement \texttt{obj2 -= Fun2;} removes \texttt{Fun2()} from the invocation list.
+            \item Now the invocation list = [Fun1].
+            \item Calling \texttt{obj2()} executes only \texttt{Fun1()}.
+            \item Hence the output:
+            \begin{verbatim}
+            run 3
+            fun1()
+            \end{verbatim}
+        \end{itemize}
+    \end{itemize}
+
+    % \item \textbf{Critical Concept:}
+    % \begin{itemize}
+    %     \item Delegates can store multiple methods in an invocation list.
+    %     \item The order of execution strictly follows the order in which methods were added.
+    %     \item Using \texttt{+=} appends a method to the delegate list.
+    %     \item Using \texttt{-=} removes the most recent matching occurrence of a method from that list.
+    % \end{itemize}
+
+    \item Therefore, the final output sequence logically follows from the order of addition and removal of methods in delegate instances.
+\end{itemize}
+
+
+\subsection{Code 3.3}
+
+Code 3.3 in subfolder \textbf{Observation33}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.41.33.jpeg}
+    \caption{Code - 3.3} 
+    \label{fig:diff-example-33}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-11-04 at 19.41.44.jpeg}
+    \caption{Output - 3.3}
+    \label{fig:diff-output-33}
+\end{figure}
+
+\begin{itemize}
+    \item The program defines a class \texttt{Program} with an instance variable \texttt{x}, which defaults to 0 for each object.
+
+    \item In the \texttt{Main()} method:
+    \begin{itemize}
+        \item An \texttt{ArrayList L} is created to store objects of type \texttt{Program}.
+        \item Two new objects are added:
+        \begin{verbatim}
+        L[0] → Program object A  (x = 0)
+        L[1] → Program object B  (x = 0)
+        \end{verbatim}
+    \end{itemize}
+
+    \item \textbf{Step 1: First for-loop}
+    \begin{itemize}
+        \item Loop iterates through both elements:
+        \begin{enumerate}
+            \item For \texttt{i = 0}: \texttt{++((Program)L[0]).x} → increments A.x from 0 to 1, prints \texttt{1}.
+            \item For \texttt{i = 1}: \texttt{++((Program)L[1]).x} → increments B.x from 0 to 1, prints \texttt{1}.
+        \end{enumerate}
+        \item Hence, output so far:
+        \begin{verbatim}
+        1
+        1
+        \end{verbatim}
+        \item Now: \texttt{A.x = 1, B.x = 1}.
+    \end{itemize}
+
+    \item \textbf{Step 2: Assignment \texttt{L[0] = L[1];}}
+    \begin{itemize}
+        \item This makes both \texttt{L[0]} and \texttt{L[1]} refer to the \textbf{same object B}.
+        \item The previous reference to object A is lost (no variable points to it now).
+        \item So effectively:
+        \begin{verbatim}
+        L[0] → B
+        L[1] → B
+        \end{verbatim}
+    \end{itemize}
+
+    \item \textbf{Step 3: Setting \texttt{((Program)L[0]).x = 202;}}
+    \begin{itemize}
+        \item Since both \texttt{L[0]} and \texttt{L[1]} point to the same object (B),
+        updating through either reference changes the same \texttt{x}.
+        \item Therefore, \texttt{B.x = 202}.
+        \item Second for-loop prints:
+        \begin{verbatim}
+        202
+        202
+        \end{verbatim}
+    \end{itemize}
+
+    \item \textbf{Step 4: Setting \texttt{((Program)L[0]).x = 111;}}
+    \begin{itemize}
+        \item Again, both refer to B, so \texttt{B.x} becomes 111.
+    \end{itemize}
+
+    \item \textbf{Step 5: \texttt{L.RemoveAt(0);}}
+    \begin{itemize}
+        \item Removes the first element (L[0]) from the list.
+        \item Now the list shifts left:
+        \begin{verbatim}
+        L[0] → B
+        \end{verbatim}
+        \item Hence, \texttt{L.Count = 1}.
+        \item Printing \texttt{L.Count} gives:
+        \begin{verbatim}
+        1
+        \end{verbatim}
+    \end{itemize}
+
+    \item \textbf{Step 6: Printing \texttt{((Program)L[0]).x}}
+    \begin{itemize}
+        \item Still refers to the same object B whose \texttt{x = 111}.
+        \item Hence prints:
+        \begin{verbatim}
+        111
+        \end{verbatim}
+    \end{itemize}
+
+\end{itemize}
+
+% \
+% \section{Results for Code1.c}
+
+% \begin{itemize}
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.08.38 (1).jpeg}
+%         \caption{identified leaders for code 1.}
+%         \label{fig:diff-example-61}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.13.32.jpeg}
+%         \caption{Basic blocks for code1.}
+%         \label{fig:diff-example-62}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.14.42.jpeg}
+%         \caption{Edges for the identified blocks.}
+%         \label{fig:diff-example-63}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.19.04.jpeg}
+%         \caption{CC value for code1.}
+%         \label{fig:diff-example-64}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.20.44.jpeg}
+%         \caption{First 20 reachable blocks.}
+%         \label{fig:diff-example-65}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.21.57.jpeg}
+%         \caption{Early reachable blocks.}
+%         \label{fig:diff-example-66}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.21.57.jpeg}
+%         \caption{Gen and kill of blocks.}
+%         \label{fig:diff-example-67}
+%     \end{figure}
+
+%     \textbf{Iterations until convergence:}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.25.50.jpeg}
+%         \caption{Iterations.}
+%         \label{fig:diff-example-68}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.27.45.jpeg}
+%         \caption{Iteration - 2.}
+%         \label{fig:diff-example-69}
+%     \end{figure}
+
+%     \item \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.29.30.jpeg}
+%         \caption{Final IN and OUT.}
+%         \label{fig:diff-example-70}
+%     \end{figure}
+
+%     \textbf{Converged in two iterations.}
+
+% \end{itemize}
+
+% \newpage
+
+% \section{Results for Code1.c}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.08.38 (1).jpeg}
+% \caption{identified leaders for code 1.}
+% \label{fig:diff-example-61}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.13.32.jpeg}
+% \caption{Basic blocks for code1.}
+% \label{fig:diff-example-62}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.14.42.jpeg}
+% \caption{Edges for the identified blocks.}
+% \label{fig:diff-example-63}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.19.04.jpeg}
+% \caption{CC value for code1.}
+% \label{fig:diff-example-64}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.20.44.jpeg}
+% \caption{First 20 reachable blocks.}
+% \label{fig:diff-example-65}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.21.57.jpeg}
+% \caption{Early reachable blocks.}
+% \label{fig:diff-example-66}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.21.57.jpeg}
+% \caption{Gen and kill of blocks.}
+% \label{fig:diff-example-67}
+% \end{figure}
+% \paragraph{Iterations until convergence.}\vspace{0.25\baselineskip}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.25.50.jpeg}
+% \caption{Iterations.}
+% \label{fig:diff-example-68}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.27.45.jpeg}
+% \caption{Iteration - 2.}
+% \label{fig:diff-example-69}
+% \end{figure}
+% \begin{figure}[htbp]
+% \centering
+% \includegraphics[width=0.8\textwidth]{/Users/tejasmacipad/Downloads/WhatsApp Image 2025-10-15 at 05.29.30.jpeg}
+% \caption{Final IN and OUT.}
+% \label{fig:diff-example-70}
+% \end{figure}
+
+
+% \newpage
+
+% \section{Results for Code2.c}
+
+\section{Conclusion and Analysis}
+
+\begin{itemize}
+    \item The series of C\# programs collectively revealed how underlying language mechanisms govern control flow and memory management rather than the apparent syntax alone. Each output pattern served as evidence of the precise sequence in which C\# handles object creation, execution, and destruction.
+
+    \item The constructor–destructor program exposed the deterministic call of constructors versus the non-deterministic cleanup handled by the garbage collector. Forcing \texttt{GC.Collect()} confirmed that destructors are not tied to scope but to runtime memory management, emphasizing the programmer’s limited control over object lifetimes.
+
+    \item In the Vehicle example, the behaviour of \texttt{virtual} methods and object state mutation demonstrated that C\# enforces encapsulation while allowing controlled polymorphism. The modification of \texttt{fuel} across method calls validated that data abstraction coexists with dynamic behaviour.
+
+    \item The nested loop and constructor-overload program highlighted the significance of initialization order and operator precedence. The unexpected yet logical output sequence arose from post-increment and loop evaluation rules, showing that syntactic compactness can obscure logical depth.
+
+    \item The delegate-based program critically illustrated how method invocation order depends not on definition but on delegate composition. The addition and removal of functions from the invocation list clarified that C\# delegates act as ordered invocation chains rather than unordered callbacks, and modifying them alters the runtime behaviour directly.
+
+    \item Collectively, these experiments revealed that understanding C\# requires reasoning beyond syntax — demanding awareness of execution context, object lifecycle, and evaluation timing. The analysis underscores how subtle control over memory, delegation, and initialization determines the true semantics of C\# programs.
+\end{itemize}
+
+
+\end{document}
